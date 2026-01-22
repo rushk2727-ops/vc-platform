@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UIP — Artha Profile</title>
+  <style>
+    :root{
+      --gold1:#fde68a; --gold2:#facc15; --gold3:#fbbf24;
+      --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb;
+      --gray-300:#d1d5db; --gray-500:#6b7280; --gray-700:#374151;
+      --gray-900:#111827;
+      --shadow-soft:0 14px 30px rgba(0,0,0,0.06);
+      --shadow-card:0 22px 46px rgba(0,0,0,0.08);
+      --radius-card:22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#ffffff);
+      display:flex;
+      color:var(--gray-900);
+    }
+
+    /* SIDEBAR (Artha Team) */
+    .sidebar{
+      width:240px; height:100vh; background:#fff; border-right:1px solid #eee;
+      padding:34px 20px; position:fixed; top:0; left:0;
+    }
+    .menu-link{
+      display:block; padding:10px 16px; margin:6px 0; border-radius:999px;
+      text-decoration:none; color:#444; font-size:15px; transition:0.18s;
+    }
+    .menu-link:hover{ background:#f5f5f5; padding-left:22px; }
+    .menu-link.active{
+     background:linear-gradient(135deg,#1A1B4B,#5B2AFF);
+     color:#ffffff;
+     font-weight:600;
+     box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 18px rgba(26,27,75,.35);
+    }
+
+
+    /* MAIN */
+    .main{ margin-left:260px; padding:50px 60px 80px; width:100%; }
+    .page-title{ font-size:26px; font-weight:700; margin-bottom:8px; }
+    .breadcrumb{ font-size:14px; color:var(--gray-500); margin-bottom:26px; }
+
+    .card{
+      background:#fff; border-radius:var(--radius-card); padding:22px 26px;
+      box-shadow:var(--shadow-card); border:1px solid #f0f0f0; margin-bottom:26px;
+    }
+    .card-title{ font-size:17px; font-weight:600; margin-bottom:14px; color:var(--gray-700); }
+
+    /* PROFILE LAYOUT */
+    .profile-grid{ display:grid; grid-template-columns: 300px 1fr; gap:20px; align-items:start; }
+    .profile-left{ display:flex; flex-direction:column; gap:14px; }
+    .avatar-wrap{
+      width:100%; display:flex; flex-direction:column; align-items:center; gap:12px;
+      padding:18px; border-radius:14px; background:linear-gradient(180deg,#fff,#fff); border:1px solid #f3f4f6;
+    }
+    .avatar{
+      width:112px; height:112px; border-radius:50%; background:linear-gradient(135deg,#4f46e5,#6366f1);
+      display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;
+      font-size:28px; box-shadow:var(--shadow-soft);
+    }
+    .avatar small{ display:block; font-size:12px; color:var(--gray-500); margin-top:6px; }
+    .upload-row{ display:flex; gap:10px; align-items:center; }
+    .file-btn{
+      border-radius:999px; padding:8px 12px; border:1px dashed #e6e6e6;
+      background:#fff; cursor:pointer; font-size:13px;
+    }
+    .avatar-preview{ width:56px; height:56px; border-radius:10px; object-fit:cover; border:1px solid #eee; }
+
+    /* right column form */
+    .info-row{ display:flex; gap:18px; align-items:center; margin-bottom:12px; }
+    .info-col{ flex:1; }
+    label{ display:block; font-size:13px; color:var(--gray-700); margin-bottom:6px; font-weight:600; }
+    input[type="text"], input[type="email"], input[type="tel"], select{
+      width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--gray-200); outline:none;
+      font-size:14px; background:#fff;
+    }
+    input[readonly]{ background:var(--gray-50); color:var(--gray-700); cursor:default; }
+    .muted{ font-size:13px; color:var(--gray-500); margin-top:6px; }
+
+    /* small pills & toggles */
+    .pill{ display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(91,42,255,0.08); font-weight:600; color:#1A1B4B; }
+    .toggle{ width:44px; height:24px; background:#f3f4f6; border-radius:999px; position:relative; cursor:pointer; border:1px solid #eee; }
+    .toggle .knob{ position:absolute; top:2px; left:2px; width:20px; height:20px; background:#fff; border-radius:50%; transition:0.18s; box-shadow:0 4px 10px rgba(0,0,0,0.06); }
+    .toggle.on{ background:linear-gradient(135deg,#1A1B4B,#5B2AFF); border-color:rgba(91,42,255,0.45); }
+    .toggle.on .knob{ left:22px; }
+
+    /* action buttons */
+    .actions{ display:flex; gap:12px; margin-top:8px; }
+    .btn{
+      border-radius:999px; padding:10px 16px; border:none; cursor:pointer; font-weight:600; font-size:14px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.06);
+    }
+    .btn-edit{ background:#fff; border:1px solid #e5e7eb; color:#374151; }
+    .btn-save{background:linear-gradient(135deg,#1A1B4B,#5B2AFF);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 22px rgba(26,27,75,.35)}
+    .btn-save:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 30px rgba(26,27,75,.45)}
+    .btn-logout{ background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; }
+
+    /* small toast confirmation */
+    .toast{position:fixed;right:28px;bottom:28px;background:linear-gradient(135deg,#1A1B4B,#5B2AFF);
+     color:#ffffff;padding:12px 16px;border-radius:12px;box-shadow:0 14px 34px rgba(26,27,75,0.45);
+     transform:translateY(14px);opacity:0;transition:all .28s;z-index:80;}
+    .toast.show{transform:translateY(0);opacity:1;}
+
+
+    }
+    .toast.show{ transform:translateY(0); opacity:1; }
+
+    /* SSO mock modal */
+    .modal-backdrop{ position:fixed; inset:0; background:rgba(17,24,39,0.4); display:none; align-items:center; justify-content:center; z-index:90; }
+    .modal{ width:460px; max-width:94%; background:#fff; border-radius:14px; padding:18px; box-shadow:0 22px 46px rgba(0,0,0,0.25); }
+    .modal h3{ margin:0 0 10px; font-size:16px; }
+    .modal p{ margin:0 0 12px; color:var(--gray-600); font-size:14px; }
+
+    /* notification bell */
+    .notif-row{ display:flex; align-items:center; gap:12px; justify-content:flex-end; }
+    .bell{
+      width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+      background:#fff; border:1px solid #f0f0f0; cursor:pointer; position:relative;
+    }
+    .bell .dot{ position:absolute; top:6px; right:6px; width:8px; height:8px; background:#ef4444; border-radius:50%; box-shadow:0 0 10px rgba(239,68,68,0.2); animation:bell-pulse 1.6s ease-in-out infinite; }
+    @keyframes bell-pulse{ 0%{ transform:scale(1); } 50%{ transform:scale(1.2); } 100%{ transform:scale(1); } }
+
+    /* responsive */
+    @media (max-width:900px){
+      .profile-grid{ grid-template-columns: 1fr; }
+      .notif-row{ justify-content:flex-start; }
+      .main{ padding:30px 20px 60px; margin-left:0; }
+      .sidebar{ display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="artha-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="artha-portfolio.html" class="menu-link">Portfolio</a>
+    <a href="artha-kpi-review.html" class="menu-link">KPI Review</a>
+    <a href="artha-communication.html" class="menu-link">Communication</a>
+    <a href="artha-documents.html" class="menu-link">Documents</a>
+    <a href="create-artha-account.html" class="menu-link">Create Account</a>
+    <a href="artha-profile.html" class="menu-link active">Profile</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;">
+      <div>
+        <h1 class="page-title">Profile — Artha Team</h1>
+        <div class="breadcrumb">Internal · Account settings & security</div>
+      </div>
+
+      <div class="notif-row" style="gap:14px;">
+        <div style="text-align:right;">
+          <div style="font-size:12px; color:var(--gray-500);">Signed in as</div>
+          <div style="font-weight:700;">rupesh@uip.team</div>
+        </div>
+
+        <div class="bell" id="notifBell" title="Notifications">
+          🔔
+          <div class="dot" id="bellDot" style="display:block"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE CARD -->
+    <section class="card">
+      <div class="card-title">Account & Profile</div>
+
+      <div class="profile-grid">
+        <!-- LEFT: avatar / quick info -->
+        <div class="profile-left">
+          <div class="avatar-wrap">
+            <div id="avatar" class="avatar">AR</div>
+            <div style="text-align:center;">
+              <div style="font-size:15px; font-weight:700;">Ananya Rao</div>
+              <div style="font-size:13px; color:var(--gray-500);">VP, Investments · Artha Team</div>
+            </div>
+
+            <div class="upload-row">
+              <label class="file-btn" for="avatarFile">Upload avatar</label>
+              <input id="avatarFile" type="file" accept="image/*" style="display:none" />
+              <button class="file-btn" id="removeAvatarBtn" title="Remove avatar">Remove</button>
+            </div>
+
+            <div style="width:100%; text-align:center; font-size:13px; color:var(--gray-500);">
+              Avatar is UI-only for the prototype.
+            </div>
+          </div>
+
+          <div class="card" style="padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <div style="font-size:13px; color:var(--gray-500);">SSO</div>
+                <div style="font-weight:700;">Not configured</div>
+              </div>
+
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn-edit" id="openSsoBtn">SSO Settings</button>
+              </div>
+            </div>
+            <div class="muted" style="margin-top:10px;">In production, SSO & MFA for Artha accounts are centrally managed.</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: editable fields -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:14px; color:var(--gray-500);">Profile status</div>
+              <div style="font-weight:700; margin-top:6px;">Active</div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-edit" id="editBtn">Edit</button>
+              <button class="btn btn-save" id="saveBtn" style="display:none">Save</button>
+              <button class="btn btn-edit" id="cancelBtn" style="display:none">Cancel</button>
+            </div>
+          </div>
+
+          <div style="height:14px"></div>
+
+          <!-- FORM -->
+          <div>
+            <div class="info-row">
+              <div class="info-col">
+                <label for="fullName">Full name</label>
+                <input id="fullName" type="text" value="Ananya Rao" readonly />
+              </div>
+              <div class="info-col">
+                <label for="teamRole">Team role</label>
+                <input id="teamRole" type="text" value="VP, Investments" readonly />
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-col">
+                <label for="email">Registered email</label>
+                <input id="email" type="email" value="ananya@uip.team" readonly />
+              </div>
+              <div class="info-col">
+                <label for="phone">Phone</label>
+                <input id="phone" type="tel" value="+91 98765 43210" readonly />
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-col">
+                <label for="office">Office</label>
+                <input id="office" type="text" value="Bengaluru — Floor 6" readonly />
+              </div>
+              <div class="info-col">
+                <label for="location">Timezone</label>
+                <input id="location" type="text" value="Asia/Kolkata" readonly />
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <label>Notifications</label>
+              <div style="display:flex; gap:16px; align-items:center; margin-top:8px;">
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <div class="pill">Email</div>
+                  <div class="toggle" id="emailToggle"><div class="knob"></div></div>
+                </div>
+
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <div class="pill">In-app</div>
+                  <div class="toggle on" id="inappToggle"><div class="knob"></div></div>
+                </div>
+
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <div class="pill">SMS</div>
+                  <div class="toggle" id="smsToggle"><div class="knob"></div></div>
+                </div>
+              </div>
+              <div class="muted" style="margin-top:10px;">
+                Toggle notifications for your Artha account (UI-only).
+              </div>
+            </div>
+
+            <div style="margin-top:18px; display:flex; gap:12px; align-items:center;">
+              <button class="btn btn-edit" id="changePwdBtn">🔒 Change Password</button>
+              <button class="btn btn-logout" id="logoutBtn">Logout</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SAVE TOAST -->
+  <div id="saveToast" class="toast">Profile saved ✔</div>
+
+  <!-- SSO Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="modal" role="document">
+      <h3>SSO Settings (mock)</h3>
+      <p>Single Sign-On (SSO) allows Artha team members to authenticate via your org identity provider (IdP). This is a UI-only mock for the prototype.</p>
+      <p style="font-size:13px; color:var(--gray-600)">Current status: <strong id="ssoStatus">Not configured</strong></p>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+        <button class="btn btn-edit" id="closeModalBtn">Close</button>
+        <button class="btn btn-save" id="enableSsoBtn">Enable SSO (mock)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const editBtn = document.getElementById('editBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const saveToast = document.getElementById('saveToast');
+    const fields = ['fullName','teamRole','email','phone','office','location'];
+    const avatarFile = document.getElementById('avatarFile');
+    const avatarEl = document.getElementById('avatar');
+    const removeAvatarBtn = document.getElementById('removeAvatarBtn');
+
+    // notification toggles
+    function toggleElement(el) { el.classList.toggle('on'); }
+    document.getElementById('emailToggle').addEventListener('click', e => {
+      toggleElement(e.currentTarget);
+      showToast('Email notifications toggled');
+    });
+    document.getElementById('inappToggle').addEventListener('click', e => {
+      toggleElement(e.currentTarget);
+      showToast('In-app notifications toggled');
+      // show/hide bell dot for demo
+      document.getElementById('bellDot').style.display = e.currentTarget.classList.contains('on') ? 'block' : 'none';
+    });
+    document.getElementById('smsToggle').addEventListener('click', e => {
+      toggleElement(e.currentTarget);
+      showToast('SMS notifications toggled');
+    });
+
+    // Edit / Save / Cancel logic
+    let snapshot = {};
+    function setReadOnly(isReadOnly) {
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (isReadOnly) {
+          el.setAttribute('readonly','readonly');
+        } else {
+          el.removeAttribute('readonly');
+        }
+      });
+    }
+
+    function captureSnapshot() {
+      snapshot = {};
+      fields.forEach(id => snapshot[id] = document.getElementById(id).value);
+    }
+    function restoreSnapshot() {
+      fields.forEach(id => { if (snapshot[id] !== undefined) document.getElementById(id).value = snapshot[id]; });
+    }
+
+    editBtn.addEventListener('click', () => {
+      captureSnapshot();
+      setReadOnly(false);
+      editBtn.style.display = 'none';
+      saveBtn.style.display = 'inline-block';
+      cancelBtn.style.display = 'inline-block';
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      restoreSnapshot();
+      setReadOnly(true);
+      editBtn.style.display = 'inline-flex';
+      saveBtn.style.display = 'none';
+      cancelBtn.style.display = 'none';
+    });
+
+    saveBtn.addEventListener('click', () => {
+      // Fake save animation + toast
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving…';
+      setTimeout(() => {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save';
+        setReadOnly(true);
+        editBtn.style.display = 'inline-flex';
+        saveBtn.style.display = 'none';
+        cancelBtn.style.display = 'none';
+        showToast('Profile saved ✔');
+      }, 800);
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+      window.location.href = 'login.html';
+    });
+
+    // Toast helper
+    function showToast(msg){
+      saveToast.textContent = msg;
+      saveToast.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(()=> saveToast.classList.remove('show'), 2200);
+    }
+
+    // Avatar upload preview
+    avatarFile.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = function(ev){
+        avatarEl.style.backgroundImage = `url('${ev.target.result}')`;
+        avatarEl.textContent = '';
+        avatarEl.style.backgroundSize = 'cover';
+        avatarEl.style.backgroundPosition = 'center';
+      };
+      reader.readAsDataURL(f);
+      showToast('Avatar updated (UI only)');
+    });
+
+    removeAvatarBtn.addEventListener('click', () => {
+      avatarEl.style.backgroundImage = '';
+      avatarEl.textContent = 'AR';
+      avatarEl.style.background = 'linear-gradient(135deg,#4f46e5,#6366f1)';
+      avatarFile.value = '';
+      showToast('Avatar removed');
+    });
+
+    // SSO modal
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const openSsoBtn = document.getElementById('openSsoBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const enableSsoBtn = document.getElementById('enableSsoBtn');
+    const ssoStatusEl = document.getElementById('ssoStatus');
+
+    openSsoBtn.addEventListener('click', () => {
+      modalBackdrop.style.display = 'flex';
+    });
+    closeModalBtn.addEventListener('click', () => { modalBackdrop.style.display = 'none'; });
+    enableSsoBtn.addEventListener('click', () => {
+      ssoStatusEl.textContent = 'Enabled (mock)';
+      showToast('SSO enabled (mock)');
+      setTimeout(()=> modalBackdrop.style.display = 'none', 500);
+    });
+
+    // notification bell quick demo (click to dismiss)
+    document.getElementById('notifBell').addEventListener('click', () => {
+      document.getElementById('bellDot').style.display = 'none';
+      showToast('No new notifications');
+    });
+
+    // ensure initial state
+    setReadOnly(true);
+    // hide toast initially (already hidden by CSS)
+  </script>
+</body>
+</html>

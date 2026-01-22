@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VC Company — Profile</title>
+
+<style>
+:root {
+  --navy-dark:#1A1B4B;
+  --navy-accent:#5B2AFF;
+  --lavender-soft:#EDEAFF;
+
+  --bg:#f7f8fc;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --muted:#6b7280;
+  --text:#111827;
+
+  --radius-lg:22px;
+  --radius-sm:12px;
+
+  --shadow-soft:0 12px 26px rgba(0,0,0,.08);
+  --shadow-card:0 22px 46px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:var(--bg);
+  display:flex;
+  color:var(--text);
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;height:100vh;background:#fff;
+  border-right:1px solid var(--border);
+  padding:34px 20px;position:fixed;
+}
+.menu-link{
+  display:block;padding:12px 18px;margin:6px 0;
+  border-radius:999px;text-decoration:none;
+  color:#374151;font-size:15px;
+}
+.menu-link:hover{background:var(--lavender-soft)}
+.menu-link.active{
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+  color:#fff;font-weight:600;
+  box-shadow:0 8px 18px rgba(26,27,75,.35);
+}
+
+/* MAIN */
+.main{
+  margin-left:260px;
+  padding:36px 60px 80px;
+  width:100%;
+}
+
+/* HEADER */
+.page-title{font-size:26px;font-weight:700;margin:0}
+.page-sub{font-size:14px;color:var(--muted);margin-top:6px}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:var(--radius-lg);
+  padding:28px 32px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-card);
+  margin-top:26px;
+}
+
+/* PROFILE BASIC */
+.profile-header{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:20px;
+  align-items:center;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:22px;
+}
+.avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+  color:#fff;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 24px rgba(26,27,75,.35);
+}
+.meta .name{font-size:18px;font-weight:700}
+.meta .email{font-size:14px;color:var(--muted)}
+.meta .role{font-size:13px;color:var(--navy-accent);font-weight:600}
+
+.profile-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px 40px;
+}
+.profile-item .label{
+  font-size:12px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.06em;
+}
+.profile-item .value{font-size:14px;font-weight:600}
+
+/* BUTTONS */
+.btn{
+  padding:10px 18px;border-radius:999px;
+  font-weight:600;cursor:pointer;border:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+  color:#fff;
+}
+.btn-outline{
+  background:#fff;border:1px solid var(--border);
+}
+.btn-link{
+  background:none;border:none;
+  color:var(--navy-accent);
+  font-weight:600;cursor:pointer;
+}
+
+/* CONSISTENT ACTIVITY ROW */
+.activity-row{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px dashed var(--border);
+}
+.activity-row .label{
+  font-size:12px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.activity-row .value{
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+}
+
+/* TOGGLE */
+.toggle{
+  width:46px;height:24px;border-radius:999px;
+  background:#d1d5db;position:relative;
+}
+.toggle::after{
+  content:"";width:18px;height:18px;border-radius:50%;
+  background:#fff;position:absolute;top:3px;left:3px;
+}
+.toggle.on{background:var(--navy-accent)}
+.toggle.on::after{left:25px}
+
+/* MODALS */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.45);
+  display:none;align-items:center;justify-content:center;
+  z-index:1000;
+}
+.modal-content{
+  background:#fff;width:420px;
+  border-radius:18px;padding:26px;
+  box-shadow:0 30px 60px rgba(0,0,0,.25);
+}
+.modal-close{float:right;font-size:18px;cursor:pointer}
+.modal input{
+  width:100%;padding:10px 14px;margin:8px 0;
+  border-radius:10px;border:1px solid var(--border);
+}
+
+/* PASSWORD STRENGTH */
+.strength{
+  height:6px;border-radius:6px;
+  background:#e5e7eb;overflow:hidden;margin:6px 0 12px;
+}
+.strength span{
+  display:block;height:100%;width:0;
+  background:#22c55e;transition:.3s;
+}
+
+/* AUDIT DRAWER */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.45);
+  display:none;z-index:1100;
+}
+.drawer{
+  position:fixed;top:0;right:-480px;
+  width:480px;height:100vh;
+  background:#fff;padding:26px;
+  box-shadow:-20px 0 40px rgba(0,0,0,.25);
+  transition:.35s ease;z-index:1101;
+}
+.drawer.open{right:0}
+.log-item{
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.log-title{font-weight:600}
+.log-meta{font-size:13px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <a class="menu-link" href="dashboard.html">Dashboard</a>
+  <a class="menu-link" href="portfolio.html">Portfolio</a>
+  <a class="menu-link" href="capital-calls.html">Capital Calls</a>
+  <a class="menu-link" href="statements.html">Statements</a>
+  <a class="menu-link" href="documents.html">Documents</a>
+  <a class="menu-link active" href="profile.html">Profile</a>
+</aside>
+
+<main class="main">
+  <h1 class="page-title">Profile</h1>
+  <div class="page-sub">Investor profile · Account overview</div>
+
+  <!-- BASIC -->
+  <section class="card">
+    <div class="profile-header">
+      <div class="avatar">RK</div>
+      <div class="meta">
+        <div class="name">Investor Name</div>
+        <div class="email">investor@example.com</div>
+        <div class="role">Investor · Active</div>
+      </div>
+      <button class="btn btn-outline" onclick="openModal('edit')">Edit Profile</button>
+    </div>
+
+    <div class="profile-grid">
+      <div class="profile-item"><div class="label">Email</div><div class="value">investor@example.com</div></div>
+      <div class="profile-item"><div class="label">Phone</div><div class="value">+91-98765-43210</div></div>
+      <div class="profile-item"><div class="label">Account Type</div><div class="value">Individual</div></div>
+      <div class="profile-item"><div class="label">Status</div><div class="value">Active</div></div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="card">
+    <h3>Security</h3>
+    <button class="btn btn-primary" onclick="openModal('password')">Change Password</button>
+    <button class="btn btn-outline" onclick="openModal('2fa')">Setup 2FA</button>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="card">
+    <h3>Recent Activity</h3>
+
+    <div class="activity-row">
+      <span class="label">Last Login</span>
+      <span class="value">12 Oct 2025 · 10:42 AM</span>
+    </div>
+
+    <div class="activity-row">
+      <span class="label">IP Address</span>
+      <span class="value">192.168.1.24</span>
+    </div>
+
+    <div class="activity-row">
+      <span class="label">Device</span>
+      <span class="value">Chrome · Windows</span>
+    </div>
+
+    <br>
+    <button class="btn-link" onclick="openAudit()">View full activity log →</button>
+  </section>
+
+  <!-- PREFERENCES -->
+  <section class="card">
+    <h3>Account Preferences</h3>
+    <div class="activity-row"><span class="label">Email Notifications</span><div class="toggle on"></div></div>
+    <div class="activity-row"><span class="label">Quarterly Reports</span><div class="toggle on"></div></div>
+  </section>
+</main>
+
+<!-- PASSWORD MODAL -->
+<div class="modal" id="password">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">×</span>
+    <h3>Change Password</h3>
+    <input placeholder="Current password">
+    <input id="newPass" placeholder="New password" oninput="strength(this.value)">
+    <div class="strength"><span id="bar"></span></div>
+    <input placeholder="Confirm password">
+    <button class="btn btn-primary">Update</button>
+  </div>
+</div>
+
+<!-- 2FA MODAL -->
+<div class="modal" id="2fa">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">×</span>
+    <h3>Two-Factor Authentication</h3>
+    <p>Scan QR code using authenticator app.</p>
+    <div style="height:160px;background:#f3f4f6;border-radius:12px;display:flex;align-items:center;justify-content:center">QR Code</div>
+    <button class="btn btn-primary" style="margin-top:16px">Enable 2FA</button>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal" id="edit">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">×</span>
+    <h3>Edit Profile</h3>
+    <input placeholder="Full Name">
+    <input placeholder="Email">
+    <input placeholder="Phone">
+    <button class="btn btn-primary">Save Changes</button>
+  </div>
+</div>
+
+<!-- AUDIT -->
+<div class="overlay" id="overlay" onclick="closeAudit()"></div>
+<div class="drawer" id="drawer">
+  <h3>Activity Log</h3>
+  <div class="log-item"><div class="log-title">Login</div><div class="log-meta">12 Oct 2025 · IP 192.168.1.24</div></div>
+  <div class="log-item"><div class="log-title">Password Changed</div><div class="log-meta">10 Oct 2025</div></div>
+  <div class="log-item"><div class="log-title">2FA Enabled</div><div class="log-meta">05 Oct 2025</div></div>
+</div>
+
+<script>
+function openModal(id){document.getElementById(id).style.display='flex'}
+function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.style.display='none')}
+function strength(v){document.getElementById('bar').style.width=Math.min(v.length*10,100)+'%'}
+function openAudit(){
+  document.getElementById('overlay').style.display='block';
+  document.getElementById('drawer').classList.add('open');
+}
+function closeAudit(){
+  document.getElementById('overlay').style.display='none';
+  document.getElementById('drawer').classList.remove('open');
+}
+</script>
+
+</body>
+</html>

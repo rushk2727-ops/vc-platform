@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIP — Artha Communication</title>
+
+  <style>
+    :root {
+      --gold1: #fde68a;
+      --gold2: #facc15;
+      --gold3: #fbbf24;
+
+      --gray-50:  #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+
+      --shadow-soft: 0 14px 30px rgba(0,0,0,0.06);
+      --shadow-card: 0 22px 46px rgba(0,0,0,0.08);
+
+      --radius-card: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      display: flex;
+    }
+
+    /* SIDEBAR (Artha, same style family as other journeys) */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #eee;
+      padding: 34px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .menu-link {
+      display: block;
+      padding: 10px 16px;
+      margin: 6px 0;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #444;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    .menu-link:hover {
+      background: #f5f5f5;
+      padding-left: 22px;
+    }
+
+    .menu-link.active {
+     background: linear-gradient(135deg, #1A1B4B, #5B2AFF);
+     color: #ffffff;
+     font-weight: 600;
+     box-shadow:inset 0 1px 0 rgba(255,255,255,0.15),
+                0 8px 18px rgba(26,27,75,0.35);
+    }
+
+
+    /* MAIN LAYOUT */
+    .main {
+      margin-left: 260px;
+      padding: 50px 60px 80px;
+      width: 100%;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 28px;
+    }
+
+    .comm-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    /* LEFT COLUMN — THREAD LIST */
+    .threads-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 18px 18px 16px;
+      border: 1px solid #f0f0f0;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+
+    .threads-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .threads-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+
+    .threads-sub {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-bottom: 10px;
+    }
+
+    .small-pill-btn {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      font-size: 11px;
+      padding: 5px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #374151;
+      transition: 0.18s ease;
+    }
+
+    .small-pill-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 6px 14px rgba(15,23,42,0.08);
+    }
+
+    .thread-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .thread-item {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.18s ease;
+      margin-bottom: 6px;
+    }
+
+    .thread-item:hover {
+      background: #f9fafb;
+    }
+
+    .thread-item.active {
+      background: rgba(91,42,255,0.08);
+      border: 1px solid rgba(91,42,255,0.35);
+      box-shadow: 0 8px 16px rgba(26,27,75,0.12);
+    }
+
+
+    .thread-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .thread-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+
+    .thread-time {
+      font-size: 11px;
+      color: var(--gray-400);
+    }
+
+    .thread-meta {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-bottom: 2px;
+    }
+
+    .thread-preview {
+      font-size: 12px;
+      color: var(--gray-500);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* RIGHT COLUMN — CHAT */
+    .chat-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 18px 18px 14px;
+      border: 1px solid #f0f0f0;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+
+    .chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gray-200);
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .chat-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chat-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .chat-subtitle {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    .chat-header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chat-meta-pill {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #bbf7d0;
+      white-space: nowrap;
+    }
+
+    .chat-meta-pill.important {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #facc15;
+    }
+
+    .messages-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      padding-bottom: 6px;
+    }
+
+    /* MESSAGE ROWS */
+    .message-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .message-row.self {
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .avatar-artha {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+    }
+
+    .avatar-founder {
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+    }
+
+    .bubble {
+      max-width: 70%;
+      padding: 8px 11px 8px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.35;
+      box-shadow: 0 4px 10px rgba(15,23,42,0.08);
+    }
+
+    .bubble-artha {
+      background: #f9fafb;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-800);
+    }
+
+    .bubble-founder {
+     background: #f3f4f6;
+     border: 1px solid #e5e7eb;
+     color: #1f2937;
+    }
+
+    .message-meta {
+      font-size: 11px;
+      color: var(--gray-400);
+      margin-top: 3px;
+    }
+
+    .message-meta.self {
+      text-align: right;
+    }
+
+    /* INPUT AREA */
+    .chat-input-wrap {
+      border-top: 1px solid var(--gray-200);
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .message-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--gray-200);
+      padding: 9px 13px;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+      min-height: 38px;
+      resize: none;
+      line-height: 1.35;
+      max-height: 70px;
+    }
+
+    .message-input:focus {
+border-color: #5B2AFF;
+  box-shadow: 0 0 0 3px rgba(91,42,255,0.18);
+  background: #ffffff;
+    }
+
+    .send-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #1A1B4B, #5B2AFF);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(26,27,75,0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+
+    .send-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 28px rgba(250,204,21,0.45),
+        0 0 0 1px rgba(161,98,7,0.15);
+    }
+
+    .send-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(250,204,21,0.38);
+    }
+
+    .attach-link {
+      font-size: 11px;
+      color: var(--gray-500);
+      margin-top: 6px;
+    }
+
+    .attach-link span {
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+/* TOP BAR — Admin Consistent */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.topbar-left {
+  flex: 1;
+}
+
+.topbar-search {
+      width: 320px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gray-200);
+      background: #ffffff;
+      font-size: 14px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+      transition: 0.25s ease;
+    }
+
+.topbar-search:focus {
+      outline: none;
+      border-color: #5B2AFF;
+      box-shadow:
+        inset 0 2px 6px rgba(0,0,0,0.05),
+        0 0 0 4px rgba(91,42,255,0.12);
+}
+
+.topbar-search::placeholder {
+  color: var(--gray-400);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--gray-200);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(15,23,42,0.08);
+}
+
+.topbar-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1A1B4B, #5B2AFF);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+    @media (max-width: 980px) {
+      .comm-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .threads-card {
+        height: auto;
+        max-height: 260px;
+      }
+
+      .chat-card {
+        height: 520px;
+      }
+
+.sidebar {
+        display: none;
+      }
+
+    }
+
+    @media (max-width: 640px) {
+      .main {
+        margin-left: 0;
+        padding: 26px 20px 70px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR — ARTHA TEAM -->
+  <aside class="sidebar">
+    <a href="artha-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="artha-portfolio.html" class="menu-link">Portfolio</a>
+    <a href="artha-kpi-review.html" class="menu-link">KPI Review</a>
+    <a href="artha-communication.html" class="menu-link active">Communication</a>
+    <a href="artha-documents.html" class="menu-link">Documents</a>
+    <a href="create-artha-account.html" class="menu-link">Create Account</a>
+    <a href="artha-profile.html" class="menu-link">Profile</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <input
+      type="text"
+      class="topbar-search"
+      placeholder="Search conversations..."
+    />
+  </div>
+
+  <div class="topbar-right">
+    <div class="topbar-icon">🔔</div>
+    <div class="topbar-avatar">AT</div>
+  </div>
+</div>
+
+    <h1 class="page-title">Communication</h1>
+    <div class="breadcrumb">Artha Team · Founder threads & internal collaboration</div>
+
+    <section class="comm-layout">
+      <!-- LEFT: THREADS -->
+      <aside class="threads-card">
+        <div class="threads-header-row">
+          <div class="threads-title">Message Threads</div>
+          <button type="button" class="small-pill-btn" id="new-thread-btn">
+            ➕ New Thread
+          </button>
+        </div>
+        <div class="threads-sub">
+          Conversations with founders · one thread per topic
+        </div>
+
+        <ul class="thread-list" id="thread-list">
+          <li class="thread-item active" data-company="NovaTech">
+            <div class="thread-top-row">
+              <div class="thread-title">NovaTech · KPI review — Oct</div>
+              <div class="thread-time">Today · 4:15 PM</div>
+            </div>
+            <div class="thread-meta">Amit Sharma · Artha Team</div>
+            <div class="thread-preview">
+              Thanks Amit, we’ve reviewed your October KPI pack. A few questions on burn and runway…
+            </div>
+          </li>
+
+          <li class="thread-item" data-company="Silverline">
+            <div class="thread-top-row">
+              <div class="thread-title">Silverline · Runway check-in</div>
+              <div class="thread-time">Yesterday</div>
+            </div>
+            <div class="thread-meta">Founding Team · Artha Team</div>
+            <div class="thread-preview">
+              Could you confirm the updated runway numbers post bridge round?
+            </div>
+          </li>
+
+          <li class="thread-item" data-company="GrowthLab">
+            <div class="thread-top-row">
+              <div class="thread-title">GrowthLab · Product roadmap review</div>
+              <div class="thread-time">Mon · 11:02 AM</div>
+            </div>
+            <div class="thread-meta">GrowthLab · Artha Product Council</div>
+            <div class="thread-preview">
+              Please share a 6–9 month roadmap view, with key milestones and dependencies…
+            </div>
+          </li>
+
+          <li class="thread-item" data-company="DeltaCorp">
+            <div class="thread-top-row">
+              <div class="thread-title">DeltaCorp · Collections update</div>
+              <div class="thread-time">Last week</div>
+            </div>
+            <div class="thread-meta">Finance · Artha Team</div>
+            <div class="thread-preview">
+              We’d like more visibility on DSO and collections from top 10 customers…
+            </div>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- RIGHT: CHAT WINDOW -->
+      <section class="chat-card" aria-label="Thread messages">
+        <header class="chat-header">
+          <div class="chat-title-block">
+            <div class="chat-title" id="chat-title">
+              NovaTech · KPI review — Oct
+            </div>
+            <div class="chat-subtitle" id="chat-subtitle">
+              Thread with <strong>Amit Sharma (NovaTech)</strong> and <strong>Artha Team</strong>
+            </div>
+          </div>
+
+          <div class="chat-header-actions">
+            <span class="chat-meta-pill" id="status-pill">Status: Open</span>
+            <button type="button" class="small-pill-btn" id="mark-important-btn">
+              ⭐ Mark as important
+            </button>
+          </div>
+        </header>
+
+        <!-- MESSAGES -->
+        <div class="messages-scroll" id="messages-scroll">
+          <!-- Artha Team -->
+          <div class="message-row">
+            <div class="avatar avatar-artha">AT</div>
+            <div>
+              <div class="bubble bubble-artha">
+                Hi Amit, thanks for submitting the October KPI pack. Revenue growth looks strong,
+                but net burn has also increased. Could you share a quick split between hiring,
+                marketing and infra?
+              </div>
+              <div class="message-meta">Artha Team · 3:52 PM</div>
+            </div>
+          </div>
+
+          <!-- Founder -->
+          <div class="message-row self">
+            <div class="avatar avatar-founder">AS</div>
+            <div>
+              <div class="bubble bubble-founder">
+                Sure — roughly 55% of the incremental burn is new engineering hires,
+                ~30% is performance marketing, and the rest is infra to support larger customers.
+              </div>
+              <div class="message-meta self">Amit Sharma · 4:03 PM</div>
+            </div>
+          </div>
+
+          <!-- Artha Team -->
+          <div class="message-row">
+            <div class="avatar avatar-artha">AT</div>
+            <div>
+              <div class="bubble bubble-artha">
+                Got it, thanks. Please also attach the latest MIS and a short note on campaign performance.
+                This will help us prep for next week’s check-in.
+              </div>
+              <div class="message-meta">Artha Team · 4:10 PM</div>
+            </div>
+          </div>
+
+          <!-- Founder -->
+          <div class="message-row self">
+            <div class="avatar avatar-founder">AS</div>
+            <div>
+              <div class="bubble bubble-founder">
+                Will do — I’ll upload the MIS and a short write-up by tonight.
+              </div>
+              <div class="message-meta self">Amit Sharma · 4:14 PM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INPUT AREA -->
+        <div class="chat-input-wrap">
+          <div class="input-row">
+            <textarea class="message-input" placeholder="Write a message to the founder or internal team…"></textarea>
+            <button type="button" class="send-btn">
+              <span>Send</span> ➤
+            </button>
+          </div>
+          <div class="attach-link">
+            Attachments: <span>Board decks, MIS, KPI exports, internal notes (dummy only)</span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // Simple UI-only interactions (no real data / backend)
+
+    // Thread selection highlight
+    const threads = document.querySelectorAll('.thread-item');
+    const chatTitle = document.getElementById('chat-title');
+    const chatSubtitle = document.getElementById('chat-subtitle');
+
+    threads.forEach(thread => {
+      thread.addEventListener('click', () => {
+        threads.forEach(t => t.classList.remove('active'));
+        thread.classList.add('active');
+
+        // Update header title from thread title text (simple dummy sync)
+        const titleText = thread.querySelector('.thread-title').textContent;
+        const company = thread.dataset.company || 'Company';
+
+        chatTitle.textContent = titleText;
+        chatSubtitle.innerHTML =
+          'Thread with <strong>' +
+          (company === 'NovaTech' ? 'Amit Sharma (NovaTech)' : company + ' founder team') +
+          '</strong> and <strong>Artha Team</strong>';
+      });
+    });
+
+    // "Mark as important" toggle
+    const markImportantBtn = document.getElementById('mark-important-btn');
+    const statusPill = document.getElementById('status-pill');
+
+    markImportantBtn.addEventListener('click', () => {
+      const isImportant = statusPill.classList.toggle('important');
+      statusPill.textContent = isImportant ? 'Status: Open · Important' : 'Status: Open';
+    });
+
+    // New Thread button — purely cosmetic in this prototype
+    const newThreadBtn = document.getElementById('new-thread-btn');
+    newThreadBtn.addEventListener('click', () => {
+      alert('New Thread is UI-only in this prototype (no backend).');
+    });
+  </script>
+
+</body>
+</html>

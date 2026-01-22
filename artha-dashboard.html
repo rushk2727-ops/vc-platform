@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIP — Artha Dashboard</title>
+
+  <style>
+    :root {
+
+      --navy-dark: #1A1B4B;
+      --navy-accent: #5B2AFF;
+      --lavender-soft: #EDEAFF;
+
+      /* Light theme grays */
+      --gray-50:  #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+
+      /* Shadows & radii */
+      --shadow-soft: 0 14px 30px rgba(0,0,0,0.06);
+      --shadow-card: 0 22px 46px rgba(0,0,0,0.08);
+      --radius-card: 22px;
+      --radius-kpi: 18px;
+
+      /* Theme variables (will be overridden in dark mode) */
+      --bg-body: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      --bg-sidebar: #ffffff;
+      --border-sidebar: #eee;
+      --text-main: #111827;
+      --text-subtle: #6b7280;
+
+      --card-bg: #ffffff;
+      --card-border: #f0f0f0;
+      --card-shadow: var(--shadow-card);
+
+      --kpi-bg: #ffffff;
+      --kpi-border: #e5e7eb;
+
+      --table-header-bg: #f3f4f6;
+      --table-row-alt: #f9fafb;
+      --table-row-hover: rgba(91,42,255,0.06);
+
+      --pill-green-bg: rgba(16,185,129,0.12);
+      --pill-green-text: #047857;
+
+      --pill-red-bg: rgba(248,113,113,0.14);
+      --pill-red-text: #b91c1c;
+
+      --pill-amber-bg: rgba(245,158,11,0.14);
+      --pill-amber-text: #92400e;
+
+      --pill-blue-bg: rgba(59,130,246,0.16);
+      --pill-blue-text: #1d4ed8;
+
+      --chip-bg: #ffffff;
+      --chip-border: #e5e7eb;
+      --chip-shadow: 0 10px 20px rgba(0,0,0,0.04);
+
+      --scrollbar-thumb: rgba(156,163,175,0.6);
+
+      --transition-theme: 0.22s ease;
+    }
+
+    /* DARK MODE OVERRIDES */
+    body.dark {
+      --bg-body: radial-gradient(circle at top, #020617, #020617 30%, #030712 70%);
+      --bg-sidebar: #020617;
+      --border-sidebar: #111827;
+      --text-main: #e5e7eb;
+      --text-subtle: #9ca3af;
+
+      --card-bg: #020617;
+      --card-border: #111827;
+      --card-shadow: 0 20px 50px rgba(0,0,0,0.7);
+
+      --kpi-bg: #020617;
+      --kpi-border: #1f2937;
+
+      --table-header-bg: #020617;
+      --table-row-alt: #020617;
+      --table-row-hover: #111827;
+
+      --chip-bg: #020617;
+      --chip-border: #1f2937;
+      --chip-shadow: 0 14px 40px rgba(0,0,0,0.7);
+
+      --pill-green-bg: rgba(22,163,74,0.19);
+      --pill-green-text: #bbf7d0;
+
+      --pill-red-bg: rgba(248,113,113,0.16);
+      --pill-red-text: #fecaca;
+
+      --pill-amber-bg: rgba(245,158,11,0.22);
+      --pill-amber-text: #fed7aa;
+
+      --pill-blue-bg: rgba(59,130,246,0.26);
+      --pill-blue-text: #bfdbfe;
+
+      --scrollbar-thumb: rgba(55,65,81,0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-body);
+      display: flex;
+      color: var(--text-main);
+      transition: background var(--transition-theme), color var(--transition-theme);
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-sidebar);
+      padding: 34px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      transition: background var(--transition-theme), border-color var(--transition-theme);
+    }
+
+    .menu-link {
+      display: block;
+      padding: 12px 18px;
+      margin: 6px 0;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #374151;
+      font-size: 15px;
+      transition: .25s ease;
+    }
+
+    body.dark .menu-link {
+      color: #e5e7eb;
+    }
+
+    .menu-link:hover {
+     background: var(--lavender-soft);
+    }
+
+    .menu-link.active {
+     background: linear-gradient(135deg, var(--navy-dark), var(--navy-accent));
+     color: #fff;
+     font-weight: 600;
+     box-shadow:
+       inset 0 1px 0 rgba(255,255,255,.15),
+       0 8px 18px rgba(26,27,75,.35);
+    }
+
+    /* MAIN */
+    .main {
+      margin-left: 260px;
+      padding: 40px 52px 70px;
+      width: 100%;
+      transition: background var(--transition-theme), color var(--transition-theme);
+    }
+
+    .page-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text-main);
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--text-subtle);
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--text-subtle);
+      margin-bottom: 24px;
+    }
+
+    /* THEME TOGGLE */
+    .theme-toggle {
+      border-radius: 999px;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      box-shadow: var(--chip-shadow);
+      padding: 6px 12px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text-subtle);
+      transition: background var(--transition-theme),
+                  border-color var(--transition-theme),
+                  color var(--transition-theme),
+                  transform 0.12s ease,
+                  box-shadow 0.12s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+    }
+
+    .theme-toggle-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    body:not(.dark) .theme-toggle-icon {
+      background: #020617;
+      color: #facc15;
+    }
+
+    body.dark .theme-toggle-icon {
+      background: #facc15;
+      color: #78350f;
+    }
+
+    /* KPI CARDS (TOP 4) */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-row {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--kpi-bg);
+      border-radius: var(--radius-kpi);
+      border: 1px solid var(--kpi-border);
+      padding: 14px 18px 14px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background var(--transition-theme), border-color var(--transition-theme);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(91,42,255,0.18), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+
+    .kpi-card:hover::after {
+      opacity: 1;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+    }
+
+    .kpi-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .kpi-trend {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .kpi-trend.up {
+      background: var(--pill-green-bg);
+      color: var(--pill-green-text);
+    }
+
+    .kpi-trend.down {
+      background: var(--pill-red-bg);
+      color: var(--pill-red-text);
+    }
+
+    .kpi-subtext {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    /* SECOND ROW — 5 SMALL METRIC CHIPS */
+    .mini-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 1200px) {
+      .mini-metrics-row {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 800px) {
+      .mini-metrics-row {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .mini-metrics-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-card {
+      background: var(--chip-bg);
+      border-radius: 14px;
+      border: 1px solid var(--chip-border);
+      box-shadow: var(--chip-shadow);
+      padding: 10px 12px 10px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background var(--transition-theme), border-color var(--transition-theme);
+    }
+
+    .mini-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.16);
+    }
+
+    .mini-label {
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--text-subtle);
+      font-size: 10px;
+    }
+
+    .mini-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mini-subtext {
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    /* MAIN GRID: LEFT TABLE + RIGHT CARDS */
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.1fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 1100px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+     background: var(--card-bg);
+     border-radius: var(--radius-card);
+     padding: 22px 24px 24px;
+     box-shadow: var(--card-shadow);
+     border: 1px solid var(--card-border);
+     transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      background var(--transition-theme),
+      border-color var(--transition-theme);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(26,27,75,.18);
+    }
+
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+
+    }
+
+    .pill-small {
+      font-size: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      background: rgba(91,42,255,0.08);
+      color: var(--text-subtle);
+    }
+
+    body.dark .pill-small {
+      background: #020617;
+      color: #9ca3af;
+    }
+
+    /* TABLE: PENDING ITEMS */
+    .table-wrapper {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+
+    table {
+      width: 100%;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--table-header-bg);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+     vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--table-row-alt);
+    }
+
+    tbody tr:hover td {
+      background: var(--table-row-hover);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-pill.green {
+      background: var(--pill-green-bg);
+      color: var(--pill-green-text);
+    }
+
+    .status-pill.red {
+      background: var(--pill-red-bg);
+      color: var(--pill-red-text);
+    }
+
+    .status-pill.amber {
+      background: var(--pill-amber-bg);
+      color: var(--pill-amber-text);
+    }
+
+    .status-pill.blue {
+      background: var(--pill-blue-bg);
+      color: var(--pill-blue-text);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .company-cell {
+      font-weight: 500;
+    }
+
+    .owner-cell {
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    .action-link {
+      font-size: 12px;
+      color: var(--navy-accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+     body.dark .action-link {
+      color: var(--navy-accent);
+    }
+
+
+    .action-link:hover {
+      text-decoration: underline;
+    }
+
+     :focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px var(--navy-accent);
+  border-radius: 6px;
+}
+
+
+
+    /* RIGHT COLUMN — Upcoming Capital Calls / Founder Updates */
+    .capital-list,
+    .updates-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    .capital-item,
+    .update-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .capital-item:last-child,
+    .update-item:last-child {
+      border-bottom: none;
+    }
+
+    .capital-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .capital-company {
+      font-weight: 500;
+    }
+
+    .capital-meta {
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    .capital-right {
+      text-align: right;
+      font-size: 12px;
+    }
+
+    .capital-amount {
+      font-weight: 600;
+    }
+
+    .capital-date {
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    .update-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #f9fafb;
+      flex-shrink: 0;
+    }
+
+    .avatar-nova { background: linear-gradient(135deg,#22c55e,#16a34a); }
+    .avatar-silver { background: linear-gradient(135deg,#6366f1,#4f46e5); }
+    .avatar-growth { background: linear-gradient(135deg,#ec4899,#db2777); }
+    .avatar-delta { background: linear-gradient(135deg,#0ea5e9,#0369a1); }
+
+    .update-title {
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .update-meta {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-bottom: 2px;
+    }
+
+    .update-snippet {
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    /* SCROLLBAR FOR LISTS */
+    .scrollable-card {
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .scrollable-card::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scrollable-card::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .scrollable-card::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+
+    /* FADE-IN ANIMATION */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeInUp 0.45s ease-out forwards;
+    }
+
+    .fade-in.delay-1 { animation-delay: 0.06s; }
+    .fade-in.delay-2 { animation-delay: 0.12s; }
+    .fade-in.delay-3 { animation-delay: 0.18s; }
+    .fade-in.delay-4 { animation-delay: 0.24s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+/* ===============================
+   ARTHA TOP BAR (ADMIN)
+   Search + Notification + Avatar
+   =============================== */
+
+.artha-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.artha-search {
+  width: 340px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gray-200);
+  background: var(--card-bg);
+  font-size: 14px;
+  color: var(--text-main);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+  transition: 0.25s ease;
+}
+
+.artha-search::placeholder {
+  color: var(--text-subtle);
+}
+
+.artha-search:focus {
+  outline: none;
+  border-color: var(--navy-accent);
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.05),
+    0 0 0 4px rgba(91,42,255,0.14);
+}
+
+.artha-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.artha-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  font-size: 16px;
+}
+
+.artha-icon-btn:hover {
+  background: rgba(91,42,255,0.08);
+  border-color: var(--navy-accent);
+}
+
+.artha-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy-accent));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 16px rgba(26,27,75,0.35);
+  cursor: pointer;
+}
+
+/* Dark mode compatibility */
+body.dark .artha-search {
+  border-color: #1f2937;
+}
+
+body.dark .artha-icon-btn {
+  border-color: #1f2937;
+}
+
+    @media (max-width: 720px) {
+      .main {
+        margin-left: 0;
+        padding: 28px 20px 60px;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR (ARTHA TEAM) -->
+  <aside class="sidebar">
+    <a href="artha-dashboard.html" class="menu-link active">Dashboard</a>
+    <a href="artha-portfolio.html" class="menu-link">Portfolio</a>
+    <a href="artha-kpi-review.html" class="menu-link">KPI Review</a>
+    <a href="artha-communication.html" class="menu-link">Communication</a>
+    <a href="artha-documents.html" class="menu-link">Documents</a>
+    <a href="create-artha-account.html" class="menu-link">Create Account</a>
+    <a href="artha-profile.html" class="menu-link">Profile</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+<!-- ARTHA TOP BAR -->
+<div class="artha-top-bar fade-in">
+  <input
+    type="text"
+    class="artha-search"
+    placeholder="Search companies, KPIs, documents..."
+    aria-label="Search"
+  />
+
+  <div class="artha-top-actions">
+    <button class="artha-icon-btn" aria-label="Notifications">🔔</button>
+    <div class="artha-avatar" aria-label="User profile">RK</div>
+  </div>
+</div>
+
+    <div class="page-header-row fade-in">
+      <div>
+        <h1 class="page-title">VC Company Team Dashboard</h1>
+        <div class="page-subtitle">
+          Internal overview of portfolio, KPIs and founder activity
+        </div>
+      </div>
+
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-toggle-icon" id="theme-icon">🌙</span>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+
+    <div class="breadcrumb fade-in delay-1">
+      VC Company Team · Overview
+    </div>
+
+    <!-- TOP KPI ROW -->
+    <section class="kpi-row fade-in delay-1">
+      <article class="kpi-card">
+        <div class="kpi-label">Total AUM</div>
+        <div class="kpi-main-row">
+          <div class="kpi-value" data-count-target="220" data-count-prefix="₹" data-count-suffix="Cr">
+            ₹0 Cr
+          </div>
+          <div class="kpi-trend up">
+            ▲ +7.4% QoQ
+          </div>
+        </div>
+        <div class="kpi-subtext">Across UIP Fund I and co-invests</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Active Companies</div>
+        <div class="kpi-main-row">
+          <div class="kpi-value" data-count-target="18">0</div>
+          <div class="kpi-trend up">
+            ▲ +2 added this year
+          </div>
+        </div>
+        <div class="kpi-subtext">NovaTech, Silverline, GrowthLab, DeltaCorp & others</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Pending KPI Reviews</div>
+        <div class="kpi-main-row">
+          <div class="kpi-value" data-count-target="3">0</div>
+          <div class="kpi-trend amber">
+            ● Due this week
+          </div>
+        </div>
+        <div class="kpi-subtext">NovaTech, Silverline, DeltaCorp</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Open Red Flags</div>
+        <div class="kpi-main-row">
+          <div class="kpi-value" data-count-target="2">0</div>
+          <div class="kpi-trend down">
+            ▼ Under watch
+          </div>
+        </div>
+        <div class="kpi-subtext">Cash runway & churn in selected companies</div>
+      </article>
+    </section>
+
+    <!-- SECOND ROW: 5 SMALL METRICS -->
+    <section class="mini-metrics-row fade-in delay-2">
+      <div class="mini-card">
+        <div class="mini-label">Next Capital Call</div>
+        <div class="mini-value">₹1.8 Cr · 12 Dec</div>
+        <div class="mini-subtext">NovaTech & Silverline (Fund I)</div>
+      </div>
+
+      <div class="mini-card">
+        <div class="mini-label">Avg Portfolio Health</div>
+        <div class="mini-value">7.6 / 10</div>
+        <div class="mini-subtext">Weighted across 18 active positions</div>
+      </div>
+
+      <div class="mini-card">
+        <div class="mini-label">Founder Updates (7 days)</div>
+        <div class="mini-value">5 updates</div>
+        <div class="mini-subtext">NovaTech, GrowthLab, DeltaCorp & others</div>
+      </div>
+
+      <div class="mini-card">
+        <div class="mini-label">Overdue KPIs</div>
+        <div class="mini-value">2 companies</div>
+        <div class="mini-subtext">Silverline (1 month), DeltaCorp (1 month)</div>
+      </div>
+
+      <div class="mini-card">
+        <div class="mini-label">Runway Alerts</div>
+        <div class="mini-value">3 at &lt; 9 months</div>
+        <div class="mini-subtext">Actionable in upcoming partner meeting</div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID: PENDING ITEMS + SIDE CARDS -->
+    <section class="content-grid fade-in delay-3">
+      <!-- LEFT: PENDING ITEMS TABLE -->
+      <section class="card">
+        <div class="card-title-row">
+          <div>
+            <div class="card-title">Pending items for this week</div>
+            <div class="card-subtitle">
+              KPI reviews and follow-ups assigned to the VC Company Team
+            </div>
+          </div>
+          <span class="pill-small">Auto-sorted by urgency</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Item</th>
+                <th>Owner</th>
+                <th>Due</th>
+                <th>Status</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="company-cell">NovaTech</div>
+                  <div class="owner-cell">FinTech SaaS · Fund I</div>
+                </td>
+                <td>Review Oct KPI pack</td>
+                <td>
+                  <div>Ananya Rao</div>
+                  <div class="owner-cell">Deal lead</div>
+                </td>
+                <td>Today</td>
+                <td>
+                  <span class="status-pill amber">
+                    <span class="status-dot"></span>
+                    Due today
+                  </span>
+                </td>
+                <td>
+                  <a href="artha-kpi-review.html" class="action-link">Open review</a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="company-cell">Silverline</div>
+                  <div class="owner-cell">Consumer App (B2C)</div>
+                </td>
+                <td>Churn analysis follow-up</td>
+                <td>
+                  <div>Rahul Mehta</div>
+                  <div class="owner-cell">Principal</div>
+                </td>
+                <td>In 2 days</td>
+                <td>
+                  <span class="status-pill blue">
+                    <span class="status-dot"></span>
+                    In review
+                  </span>
+                </td>
+                <td>
+                  <a href="artha-portfolio-detail-silverline.html" class="action-link">View notes</a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="company-cell">GrowthLab</div>
+                  <div class="owner-cell">Product Analytics · Fund I</div>
+                </td>
+                <td>Confirm new round terms</td>
+                <td>
+                  <div>Divya Patel</div>
+                  <div class="owner-cell">Investment team</div>
+                </td>
+                <td>This week</td>
+                <td>
+                  <span class="status-pill green">
+                    <span class="status-dot"></span>
+                    On track
+                  </span>
+                </td>
+                <td>
+                  <a href="artha-portfolio-detail-growthlab.html" class="action-link">Portfolio view</a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="company-cell">DeltaCorp</div>
+                  <div class="owner-cell">Logistics infra</div>
+                </td>
+                <td>Runway mitigation plan</td>
+                <td>
+                  <div>Vikram Singh</div>
+                  <div class="owner-cell">Partner</div>
+                </td>
+                <td>Overdue · 3 days</td>
+                <td>
+                  <span class="status-pill red">
+                    <span class="status-dot"></span>
+                    Red flag
+                  </span>
+                </td>
+                <td>
+                  <a href="artha-portfolio-detail-deltacorp.html" class="action-link">Open detail</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RIGHT: UPCOMING CAPITAL CALLS + FOUNDER UPDATES -->
+      <section>
+        <!-- Upcoming Capital Calls -->
+        <article class="card" style="margin-bottom: 18px;">
+          <div class="card-title-row">
+            <div>
+              <div class="card-title">Upcoming Capital Calls</div>
+              <div class="card-subtitle">
+                Next 30 days · based on current schedules
+              </div>
+            </div>
+            <span class="pill-small">Fund admin view only</span>
+          </div>
+
+          <div class="scrollable-card">
+            <ul class="capital-list">
+              <li class="capital-item">
+                <div class="capital-main">
+                  <div class="capital-company">NovaTech</div>
+                  <div class="capital-meta">UIP Fund I · Tranche 3</div>
+                </div>
+                <div class="capital-right">
+                  <div class="capital-amount">₹1.00 Cr</div>
+                  <div class="capital-date">Due · 12 Dec</div>
+                </div>
+              </li>
+
+              <li class="capital-item">
+                <div class="capital-main">
+                  <div class="capital-company">Silverline</div>
+                  <div class="capital-meta">Pro-rata for bridge</div>
+                </div>
+                <div class="capital-right">
+                  <div class="capital-amount">₹0.80 Cr</div>
+                  <div class="capital-date">Planned · 18 Dec</div>
+                </div>
+              </li>
+
+              <li class="capital-item">
+                <div class="capital-main">
+                  <div class="capital-company">GrowthLab</div>
+                  <div class="capital-meta">Follow-on reserve</div>
+                </div>
+                <div class="capital-right">
+                  <div class="capital-amount">₹0.50 Cr</div>
+                  <div class="capital-date">Tentative · Jan 08</div>
+                </div>
+              </li>
+
+              <li class="capital-item">
+                <div class="capital-main">
+                  <div class="capital-company">DeltaCorp</div>
+                  <div class="capital-meta">Runway extension (TBC)</div>
+                </div>
+                <div class="capital-right">
+                  <div class="capital-amount">₹0.70 Cr</div>
+                  <div class="capital-date">Under discussion</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Recent Founder Updates -->
+        <article class="card">
+          <div class="card-title-row">
+            <div>
+              <div class="card-title">Recent Founder Updates</div>
+              <div class="card-subtitle">
+                Last 7 days · synced from founder dashboards
+              </div>
+            </div>
+            <span class="pill-small">For partner prep</span>
+          </div>
+
+          <div class="scrollable-card">
+            <ul class="updates-list">
+              <li class="update-item">
+                <div class="update-left">
+                  <div class="avatar avatar-nova">NT</div>
+                  <div>
+                    <div class="update-title">NovaTech — KPI update</div>
+                    <div class="update-meta">Amit Sharma · 2 days ago</div>
+                    <div class="update-snippet">
+                      MRR up 9.8% MoM; 3 senior engineering hires; CAC stable across channels.
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="update-item">
+                <div class="update-left">
+                  <div class="avatar avatar-silver">SL</div>
+                  <div>
+                    <div class="update-title">Silverline — Growth experiment</div>
+                    <div class="update-meta">Founding team · 4 days ago</div>
+                    <div class="update-snippet">
+                      New referral program launched; early data shows 18% uplift in weekly signups.
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="update-item">
+                <div class="update-left">
+                  <div class="avatar avatar-growth">GL</div>
+                  <div>
+                    <div class="update-title">GrowthLab — Round progress</div>
+                    <div class="update-meta">Founder update · 5 days ago</div>
+                    <div class="update-snippet">
+                      Term sheet received from lead; targeting close by mid–Jan subject to DD.
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="update-item">
+                <div class="update-left">
+                  <div class="avatar avatar-delta">DC</div>
+                  <div>
+                    <div class="update-title">DeltaCorp — Runway plan</div>
+                    <div class="update-meta">CEO note · 6 days ago</div>
+                    <div class="update-snippet">
+                      Cost optimisation in place; runway from 7 to ~10 months post changes.
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // ============== THEME TOGGLE (LIGHT / DARK) ==============
+    (function () {
+      const body = document.body;
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+
+      // Optional: remember theme between refreshes
+      const saved = window.localStorage.getItem('artha-theme');
+      if (saved === 'dark') {
+        body.classList.add('dark');
+      }
+
+      function syncLabel() {
+        const isDark = body.classList.contains('dark');
+        icon.textContent = isDark ? '☀️' : '🌙';
+        label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      }
+
+      syncLabel();
+
+      toggle.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        const isDark = body.classList.contains('dark');
+        window.localStorage.setItem('artha-theme', isDark ? 'dark' : 'light');
+        syncLabel();
+      });
+    })();
+
+    // ============== KPI COUNT-UP ANIMATION ==============
+    (function () {
+      const elements = document.querySelectorAll('[data-count-target]');
+
+      function animateValue(el) {
+        const target = Number(el.getAttribute('data-count-target')) || 0;
+        const prefix = el.getAttribute('data-count-prefix') || '';
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        const duration = 900;
+        const start = performance.now();
+
+        function frame(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3); // ease-out
+          const value = Math.round(target * eased);
+          el.textContent = prefix + value.toLocaleString('en-IN') + (suffix || '');
+          if (progress < 1) {
+            requestAnimationFrame(frame);
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      elements.forEach(animateValue);
+    })();
+  </script>
+
+</body>
+</html>

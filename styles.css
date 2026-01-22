@@ -1,0 +1,227 @@
+/* ------------------------------
+   GLOBAL RESET
+------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Base Layout */
+body {
+  position: relative;       /* FIX: ensures background stays under UI */
+  z-index: 0;               /* FIX */
+  background: #f6f4ff;
+  color: #222;
+  line-height: 1.5;
+}
+
+/* Gradient Background Layer (Fixed, Behind Everything) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom right, #fde7ff, #eef1ff);
+  z-index: -1 !important;
+  pointer-events: none;     /* FIX: prevents blocking clicks */
+}
+
+/* ------------------------------
+   SIDEBAR
+------------------------------ */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: #ffffff;
+  padding: 40px 22px;
+  border-right: 1px solid #eee;
+  box-shadow: 4px 0 18px rgba(0,0,0,0.05);
+  z-index: 50;               /* ensures it stays above background */
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sidebar-link {
+  text-decoration: none;
+  color: #666;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.sidebar-link:hover {
+  background: #f5f5f5;
+}
+
+.sidebar-link.active {
+  background: linear-gradient(to right, #ffe27c, #ffcf33);
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(255, 203, 0, 0.35);
+}
+
+/* ------------------------------
+   MAIN CONTENT
+------------------------------ */
+.main-content {
+  margin-left: 270px;
+  padding: 50px;
+}
+
+/* ------------------------------
+   DASHBOARD KPI CARDS
+------------------------------ */
+.kpi-cards {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.kpi-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: box-shadow 0.25s ease;
+}
+
+.kpi-card:hover {
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+/* ------------------------------
+   TABLE
+------------------------------ */
+.table-card {
+  background: #fff;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+  margin-bottom: 50px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  font-size: 14px;
+  color: #555;
+  padding: 14px 20px;
+  background: #f4f4f6;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* FINAL FIXED TABLE HEADER ALIGNMENT */
+thead th:nth-child(1) { text-align: left; padding-left: 20px; }
+thead th:nth-child(2) { text-align: right; padding-right: 20px; }
+thead th:nth-child(3) { text-align: right; padding-right: 20px; }
+thead th:nth-child(4) { text-align: center; }
+
+tbody td {
+  padding: 18px 20px;
+  font-size: 15px;
+}
+
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* Status Pills */
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  display: inline-block;
+}
+
+.status-active {
+  background: #d8f7e4;
+  color: #008b3b;
+}
+
+.status-pending {
+  background: #fde9c6;
+  color: #d98b00;
+}
+
+.status-exited {
+  background: #eaeaea;
+  color: #777;
+}
+
+/* ------------------------------
+   CHART BOX
+------------------------------ */
+.chart-box {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ------------------------------
+   FORM ELEMENTS
+------------------------------ */
+textarea {
+  font-family: inherit;
+}
+
+/* ------------------------------
+   RESPONSIVE IMPROVEMENTS
+------------------------------ */
+
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 240px;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  /* Sidebar becomes top bar */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 18px 12px;
+    display: flex;
+    justify-content: space-around;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .sidebar-link {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .main-content {
+    margin-left: 0;
+    margin-top: 80px;
+    padding: 24px;
+  }
+
+  .kpi-cards {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIP — Artha Portfolio Detail · Silverline</title>
+
+  <style>
+    :root {
+  /* Brand (Base / DeltaCorp / NovaTech) */
+  --navy-dark:#1A1B4B;
+  --navy-accent:#5B2AFF;
+  --lavender-soft:#EDEAFF;
+
+  /* Neutrals */
+  --gray-50:#f9fafb;
+  --gray-100:#f3f4f6;
+  --gray-200:#e5e7eb;
+  --gray-300:#d1d5db;
+  --gray-400:#9ca3af;
+  --gray-500:#6b7280;
+  --gray-600:#4b5563;
+  --gray-700:#374151;
+  --gray-800:#1f2937;
+  --gray-900:#111827;
+
+  /* Elevation */
+  --shadow-soft:0 14px 30px rgba(0,0,0,0.06);
+  --shadow-card:0 22px 46px rgba(0,0,0,0.08);
+
+  /* Radius */
+  --radius-card:22px;
+  --radius-kpi:18px;
+}
+
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      display: flex;
+    }
+
+    /* SIDEBAR (Artha journey, consistent with other roles) */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #eee;
+      padding: 34px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .menu-link{
+  display:block;
+  padding:12px 18px;
+  margin:6px 0;
+  border-radius:999px;
+  text-decoration:none;
+  color:var(--gray-700);
+  font-size:15px;
+  transition:0.25s ease;
+}
+
+.menu-link:hover{
+  background:var(--lavender-soft);
+}
+
+.menu-link.active{
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+  color:#ffffff;
+  font-weight:600;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    0 8px 18px rgba(26,27,75,0.35);
+}
+
+
+    /* MAIN LAYOUT */
+    .main {
+      margin-left: 260px;
+      padding: 50px 60px 80px;
+      width: 100%;
+    }
+
+/* TOP BAR */
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+
+.top-search{
+  width:320px;
+  padding:12px 18px;
+  border-radius:999px;
+  border:1px solid var(--gray-200);
+  background:#ffffff;
+  font-size:14px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.05);
+  transition:0.25s ease;
+}
+
+.top-search:focus{
+  outline:none;
+  border-color:var(--navy-accent);
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.05),
+    0 0 0 4px rgba(91,42,255,0.12);
+}
+
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.icon-btn{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#ffffff;
+  border:1px solid var(--gray-200);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:0.25s ease;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.icon-btn:hover{
+  background:rgba(91,42,255,0.08);
+  border-color:var(--navy-accent);
+}
+
+.profile-avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+  color:#ffffff;
+  font-weight:700;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  letter-spacing:0.04em;
+  box-shadow:0 6px 16px rgba(26,27,75,0.35);
+  cursor:pointer;
+}
+
+    .page-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--gray-900);
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--gray-500);
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: 1px solid var(--gray-300);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s ease;
+      color: var(--gray-700);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+      transform: translateY(-1px);
+      box-shadow:
+        0 10px 22px rgba(15,23,42,0.08),
+        0 0 0 1px rgba(148,163,184,0.45);
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 24px;
+    }
+
+    /* TOP SUMMARY LAYOUT */
+    .top-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 26px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 22px 26px 26px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #f0f0f0;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--gray-800);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 16px;
+    }
+
+    /* Company snapshot */
+    .snapshot-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .company-name {
+      font-size: 20px;
+      font-weight: 650;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+
+    .company-meta {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #ecfdf3;
+      color: #047857;
+      border: 1px solid #bbf7d0;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .status-pill.red {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 22px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .snap-label {
+      color: var(--gray-500);
+    }
+
+    .snap-value {
+      color: var(--gray-800);
+      font-weight: 500;
+    }
+
+    /* KPI mini-cards */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border-radius: var(--radius-kpi);
+      padding: 12px 14px 13px;
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-soft);
+      font-size: 13px;
+    }
+
+    .kpi-label {
+      color: var(--gray-500);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 17px;
+      font-weight: 650;
+      color: var(--gray-900);
+    }
+
+    .kpi-subtext {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--gray-500);
+    }
+
+    /* TABS */
+    .tabs-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-pill {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--gray-600);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+
+    .tab-pill:hover {
+      background: #f3f4ff;
+      border-color: #c7d2fe;
+    }
+
+    .tab-pill.active {
+  background: linear-gradient(
+    135deg,
+    var(--navy-dark),
+    var(--navy-accent)
+  );
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(26,27,75,0.35);
+}
+
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ===== KPI CHART (DELTA STRUCTURE – SILVERLINE THEME) ===== */
+
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.kpi-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.kpi-group {
+  display: flex;
+  background: #f3f4f6;
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.kpi-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--gray-600);
+  transition: 0.15s ease;
+}
+
+
+.kpi-btn:hover {
+  background: rgba(91,42,255,0.08);
+}
+
+.kpi-btn.active {
+  background: linear-gradient(
+    135deg,
+    var(--navy-dark),
+    var(--navy-accent)
+  );
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(26,27,75,0.35);
+}
+
+
+.year-select {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gray-200);
+  font-weight: 600;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+/* Legend */
+
+.legend {
+  display: flex;
+  gap: 18px;
+  margin: 10px 0 6px;
+}
+
+.legend label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+/* Chart wrapper */
+
+.kpi-wrap {
+  border: 1px solid var(--gray-200);
+  border-radius: 18px;
+  padding: 18px;
+  position: relative;
+  background: #ffffff;
+}
+
+/* SVG sizing */
+
+svg#chart {
+  width: 100%;
+  height: 320px;
+  display: block;
+}
+
+/* Axis labels */
+
+svg text.axis-label {
+  font-size: 11px;
+  fill: var(--gray-500);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Grid lines */
+
+svg line.grid-line {
+  stroke: var(--gray-200);
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+
+/* Lines */
+
+.line-main {
+  fill: none;
+  stroke: var(--navy-accent);
+  stroke-width: 3;
+}
+
+.line-benchmark {
+  fill: none;
+  stroke: #9ca3af;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+/* CAGR badge */
+
+.cagr-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #111827;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* YoY table */
+
+.yoy-table {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.yoy-table table {
+  width: 60%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.yoy-table th {
+  text-align: left;
+  color: var(--gray-500);
+  padding-bottom: 6px;
+}
+
+.yoy-table td {
+  padding: 6px 0;
+  border-top: 1px dashed var(--gray-200);
+}
+
+.yoy-pos {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.yoy-neg {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+
+
+
+
+
+    /* CAPITAL CALLS TAB */
+    .coming-box {
+      margin-top: 6px;
+      background: #fffbeb;
+      border-radius: 18px;
+      padding: 22px 20px;
+      border: 1px dashed #facc15;
+      text-align: left;
+    }
+
+    .coming-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .coming-text {
+      font-size: 13px;
+      color: #b45309;
+    }
+
+    /* DOCUMENTS TAB */
+    .doc-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+    }
+
+    .doc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+      gap: 12px;
+    }
+
+    .doc-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray-700);
+    }
+
+    .doc-icon {
+      font-size: 16px;
+    }
+
+    .doc-meta {
+      font-size: 11px;
+      color: var(--gray-500);
+    }
+
+    .doc-link-btn {
+      border-radius: 999px;
+      border: 1px solid var(--gray-200);
+      padding: 5px 12px;
+      font-size: 11px;
+      background: #ffffff;
+      cursor: pointer;
+      color: #4b5563;
+      transition: 0.15s ease;
+    }
+
+    .doc-link-btn:hover {
+      background: #f3f4f6;
+      box-shadow: 0 4px 10px rgba(15,23,42,0.06);
+    }
+
+    /* NOTES TAB */
+    .notes-list {
+      margin: 6px 0 16px;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+    }
+
+    .note-item {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 8px;
+    }
+
+    .note-meta {
+      font-size: 11px;
+      color: var(--gray-500);
+      margin-bottom: 4px;
+    }
+
+    .note-text {
+      font-size: 13px;
+      color: var(--gray-800);
+    }
+
+    .note-new-label {
+      font-size: 12px;
+      color: var(--gray-600);
+      margin-bottom: 6px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      padding: 9px 10px;
+      font-size: 13px;
+      outline: none;
+      resize: vertical;
+      min-height: 70px;
+      font-family: inherit;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--gold2);
+      box-shadow: 0 0 0 2px rgba(250,204,21,0.28);
+      background: #fffbeb;
+    }
+
+    .note-actions {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(to right, var(--gold1), var(--gold2));
+      color: #5b3a00;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(250,204,21,0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 28px rgba(250,204,21,0.45),
+        0 0 0 1px rgba(161,98,7,0.15);
+    }
+
+    .note-info {
+      font-size: 11px;
+      color: var(--gray-500);
+      margin-top: 6px;
+    }
+
+
+    @media (max-width: 960px) {
+      .top-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .main {
+        margin-left: 0;
+        padding: 30px 20px 60px;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR (ARTHA TEAM) -->
+  <aside class="sidebar">
+    <a href="artha-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="artha-portfolio.html" class="menu-link active">Portfolio</a>
+    <a href="artha-kpi-review.html" class="menu-link">KPI Review</a>
+    <a href="artha-communication.html" class="menu-link">Communication</a>
+    <a href="artha-documents.html" class="menu-link">Documents</a>
+    <a href="create-artha-account.html" class="menu-link">Create Account</a>
+    <a href="artha-profile.html" class="menu-link">Profile</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <input
+    type="text"
+    class="top-search"
+    placeholder="Search companies, documents…"
+  />
+
+  <div class="top-actions">
+    <button class="icon-btn" type="button">🔔</button>
+    <div class="profile-avatar">RM</div>
+  </div>
+</div>
+
+    <div class="page-header-row">
+      <div>
+        <h1 class="page-title">Silverline — Portfolio Detail</h1>
+        <div class="page-subtitle">Artha Team view · Consumer app performance & oversight</div>
+      </div>
+      <button type="button" class="btn-outline">
+        ✏️ Edit snapshot (UI only)
+      </button>
+    </div>
+
+    <div class="breadcrumb">Artha Team / Portfolio / Silverline</div>
+
+    <!-- TOP SNAPSHOT + ARTHA KPI VIEW -->
+    <section class="top-layout">
+      <!-- LEFT: COMPANY SNAPSHOT -->
+      <section class="card">
+        <div class="card-title">Company Snapshot</div>
+
+        <div class="snapshot-header-row">
+          <div>
+            <div class="company-name">Silverline</div>
+            <div class="company-meta">
+              Fund: UIP Fund I · Sector: Consumer App (B2C) · Stage: Series A
+            </div>
+          </div>
+          <span class="status-pill">
+            ● Stable
+          </span>
+        </div>
+
+        <div class="snapshot-grid">
+          <div>
+            <div class="snap-label">Invested Amount</div>
+            <div class="snap-value">₹ 5.0 Cr</div>
+          </div>
+          <div>
+            <div class="snap-label">Current Value</div>
+            <div class="snap-value">₹ 7.8 Cr</div>
+          </div>
+          <div>
+            <div class="snap-label">Ownership</div>
+            <div class="snap-value">11.2%</div>
+          </div>
+          <div>
+            <div class="snap-label">Fund</div>
+            <div class="snap-value">UIP Fund I</div>
+          </div>
+          <div>
+            <div class="snap-label">Last KPI Month</div>
+            <div class="snap-value">Oct 2025</div>
+          </div>
+          <div>
+            <div class="snap-label">Artha Owner</div>
+            <div class="snap-value">Rahul Mehta (Principal)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: QUICK KPIs -->
+      <section class="card">
+        <div class="card-title">Latest KPI Summary (Oct 2025)</div>
+        <div class="card-subtitle">
+          Based on last submitted founder KPI package. Editable only via KPI review screens.
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="kpi-label">Monthly Revenue (GMV)</div>
+            <div class="kpi-value">₹ 45L</div>
+            <div class="kpi-subtext">+6.2% MoM vs Sep</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Net Burn</div>
+            <div class="kpi-value">₹ 32L</div>
+            <div class="kpi-subtext">Runway ~ 14.0 months</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Monthly Active Users</div>
+            <div class="kpi-value">1.2M</div>
+            <div class="kpi-subtext">Retention ~ 38% @ 90 days</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Artha Health Score</div>
+            <div class="kpi-value">7.4 / 10</div>
+            <div class="kpi-subtext">Traffic light: Amber–Green</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TABS -->
+    <section class="card">
+      <div class="tabs-row">
+        <button type="button" class="tab-pill active" data-tab="overview">
+          Overview
+        </button>
+        <button type="button" class="tab-pill" data-tab="kpis">
+          KPIs
+        </button>
+        <button type="button" class="tab-pill" data-tab="capital-calls">
+          Capital Calls
+        </button>
+        <button type="button" class="tab-pill" data-tab="documents">
+          Documents
+        </button>
+        <button type="button" class="tab-pill" data-tab="notes">
+          Notes
+        </button>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div class="tab-content active" id="tab-overview">
+        <div class="card-subtitle">
+          High-level view of Silverline from Artha’s internal lens — read-only.
+        </div>
+
+        <div class="snapshot-grid">
+          <div>
+            <div class="snap-label">Primary Thesis</div>
+            <div class="snap-value">
+              Daily-use consumer app for bill payments & micro-savings with strong engagement loops.
+            </div>
+          </div>
+          <div>
+            <div class="snap-label">Lead Partner</div>
+            <div class="snap-value">Rahul Mehta</div>
+          </div>
+          <div>
+            <div class="snap-label">Check Size (1st cheque)</div>
+            <div class="snap-value">₹ 3.0 Cr</div>
+          </div>
+          <div>
+            <div class="snap-label">Follow-on Deployed</div>
+            <div class="snap-value">₹ 2.0 Cr</div>
+          </div>
+          <div>
+            <div class="snap-label">Most recent round</div>
+            <div class="snap-value">Series A · Early 2024</div>
+          </div>
+          <div>
+            <div class="snap-label">Co-investors</div>
+            <div class="snap-value">Skyline Ventures, Riverstone</div>
+          </div>
+        </div>
+      </div>
+
+<!-- KPIs TAB -->
+<!-- KPIs TAB -->
+<div class="tab-content" id="tab-kpis">
+
+  <div class="kpi-header">
+    <strong>Key Metrics Over Time</strong>
+
+    <div class="kpi-controls">
+      <div class="kpi-group" id="metricTabs">
+        <button class="kpi-btn active" data-metric="revenue">Revenue</button>
+        <button class="kpi-btn" data-metric="users">Users</button>
+        <button class="kpi-btn" data-metric="arr">ARR</button>
+      </div>
+
+      <div class="kpi-group" id="rangeTabs">
+        <button class="kpi-btn active" data-range="all">All</button>
+        <button class="kpi-btn" data-range="half">Half-Yearly</button>
+        <button class="kpi-btn" data-range="quarter">Quarterly</button>
+      </div>
+
+      <select class="year-select" id="yearSelect">
+        <option value="2025" selected>2025</option>
+        <option value="2024">2024</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="legend">
+    <label><input type="checkbox" id="chkPortfolio" checked> Portfolio</label>
+    <label><input type="checkbox" id="chkIndustry" checked> Industry</label>
+    <label><input type="checkbox" id="chkCAGR" checked> CAGR</label>
+  </div>
+
+  <div class="kpi-wrap">
+    <div class="cagr-badge" id="cagrBadge"></div>
+    <svg id="chart" viewBox="0 0 720 320" preserveAspectRatio="none"></svg>
+  </div>
+
+  <div class="yoy-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Value</th>
+          <th>YoY</th>
+        </tr>
+      </thead>
+      <tbody id="yoyBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+      <!-- CAPITAL CALLS TAB -->
+<div class="tab-content" id="tab-capital-calls">
+  <div class="card-subtitle">
+    Capital call history & projected schedule for Silverline. (Dummy data for prototype)
+  </div>
+
+  <!-- CAPITAL CALL LIST -->
+  <div style="margin-top: 10px;">
+
+    <!-- ITEM 1 -->
+    <div class="coming-box" style="
+      border: 1px solid #facc15;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      background:#fffdf5;
+    ">
+      <div style="font-size:15px;font-weight:600;color:#92400e;">
+        📅 Capital Call · April 2024 — ₹ 1.2 Cr
+      </div>
+      <div style="font-size:13px;color:#b45309;margin-top:4px;">
+        Purpose: Product expansion & MAU acquisition  
+        Status: <strong>Completed</strong> · Paid by all LPs
+      </div>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="coming-box" style="
+      border: 1px solid #facc15;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      background:#fffdf5;
+    ">
+      <div style="font-size:15px;font-weight:600;color:#92400e;">
+        📅 Capital Call · September 2024 — ₹ 0.8 Cr
+      </div>
+      <div style="font-size:13px;color:#b45309;margin-top:4px;">
+        Purpose: Marketing pilot & infra scale  
+        Status: <strong>Completed</strong> · 1 pending LP at the time
+      </div>
+    </div>
+
+    <!-- UPCOMING -->
+    <div class="coming-box" style="
+      border: 1px dashed #facc15;
+      border-radius: 16px;
+      padding: 20px;
+      background:#fffbeb;
+    ">
+      <div style="font-size:15px;font-weight:600;color:#92400e;">
+        🔔 Upcoming Call · Q1 2026 (Tentative) — ₹ 1.5 Cr
+      </div>
+      <div style="font-size:13px;color:#b45309;margin-top:4px;">
+        Expected for Series B readiness: hiring senior product & GTM leads.  
+        Final approval pending investment committee.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+      <!-- DOCUMENTS TAB -->
+      <div class="tab-content" id="tab-documents">
+        <div class="card-subtitle">
+          Quick links to Silverline’s deal and tracking docs. These are dummy entries only in this prototype.
+        </div>
+
+        <ul class="doc-list">
+          <li class="doc-item">
+            <div class="doc-left">
+              <span class="doc-icon">📄</span>
+              <div>
+                <div>Initial IC Memo</div>
+                <div class="doc-meta">Version at time of first cheque · PDF</div>
+              </div>
+            </div>
+            <button type="button" class="doc-link-btn">View</button>
+          </li>
+
+          <li class="doc-item">
+            <div class="doc-left">
+              <span class="doc-icon">📄</span>
+              <div>
+                <div>Latest IC Update Note</div>
+                <div class="doc-meta">Updated post Series A round · PDF</div>
+              </div>
+            </div>
+            <button type="button" class="doc-link-btn">View</button>
+          </li>
+
+          <li class="doc-item">
+            <div class="doc-left">
+              <span class="doc-icon">📄</span>
+              <div>
+                <div>SHA & Key Side Letters</div>
+                <div class="doc-meta">Legal · Consolidated reference</div>
+              </div>
+            </div>
+            <button type="button" class="doc-link-btn">View</button>
+          </li>
+
+          <li class="doc-item">
+            <div class="doc-left">
+              <span class="doc-icon">📄</span>
+              <div>
+                <div>Board Deck — Last Quarter</div>
+                <div class="doc-meta">Latest quarterly board material</div>
+              </div>
+            </div>
+            <button type="button" class="doc-link-btn">View</button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- NOTES TAB -->
+      <div class="tab-content" id="tab-notes">
+        <div class="card-subtitle">
+          Internal Artha notes only. Not visible to founders or LPs. Notes are dummy and not persisted in this prototype.
+        </div>
+
+        <ul class="notes-list" id="notes-list">
+          <li class="note-item">
+            <div class="note-meta">Q2 2025 · Added by Rahul</div>
+            <div class="note-text">
+              Silverline’s MAU growth is healthy but monetisation is still ramping.
+              Need to track cohort-level contribution margins more closely.
+            </div>
+          </li>
+          <li class="note-item">
+            <div class="note-meta">Product review · Aug 2025 · Added by Priya</div>
+            <div class="note-text">
+              New rewards layer has improved 30-day retention. Keep an eye on cost of rewards vs uplift.
+            </div>
+          </li>
+        </ul>
+
+        <div class="note-new-label">Add a new internal note (dummy)</div>
+        <textarea class="note-textarea" id="note-input" placeholder="Observation from KPI review, founder call, user research, etc."></textarea>
+
+        <div class="note-actions">
+          <button type="button" class="btn-primary" id="add-note-btn">
+            ➕ Add Note
+          </button>
+        </div>
+
+        <div class="note-info">
+          Notes you add here only update the UI locally — there is no backend or save in this prototype.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    
+
+    // ========= TABS LOGIC =========
+    const tabButtons = document.querySelectorAll('.tab-pill');
+    const tabContents = {
+      overview: document.getElementById('tab-overview'),
+      kpis: document.getElementById('tab-kpis'),
+      'capital-calls': document.getElementById('tab-capital-calls'),
+      documents: document.getElementById('tab-documents'),
+      notes: document.getElementById('tab-notes')
+    };
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabName = btn.dataset.tab;
+
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        Object.keys(tabContents).forEach(key => {
+          tabContents[key].classList.toggle('active', key === tabName);
+        });
+      });
+    });
+
+// ===== KPI ENGINE (DELTA-CORP ALIGNED) =====
+
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const kpiData = {
+  revenue: {
+    2025: [22,24,26,27,29,32,34,36,38,40,42,45],
+    industry: [20,22,24,25,27,28,29,30,31,32,33,34]
+  },
+
+  users: {
+    2025: [0.6,0.65,0.7,0.75,0.82,0.9,0.98,1.05,1.12,1.18,1.2,1.25],
+    industry: [0.55,0.6,0.65,0.68,0.72,0.76,0.8,0.83,0.86,0.88,0.9,0.92]
+  },
+
+  arr: {
+    2025: [8,9,10,11,12,14,16,18,20,22,24,26],
+    industry: [7,8,9,9.5,10.5,11,12,13,14,15,16,17]
+  }
+};
+
+
+let metric = 'revenue';
+let range  = 'all';
+let year   = '2025';
+
+const metricTabs = document.getElementById('metricTabs');
+const rangeTabs  = document.getElementById('rangeTabs');
+const yearSelect = document.getElementById('yearSelect');
+
+function getIndexes(){
+  if(range === 'quarter') return [0,3,6,9];
+  if(range === 'half') return [0,6];
+  return months.map((_,i)=>i);
+}
+
+function calcCAGR(values){
+  return (((values.at(-1) / values[0]) ** 1) - 1) * 100;
+}
+
+function renderKpiChart(){
+  const svg = document.getElementById('chart');
+  svg.innerHTML = '';
+
+  const idx = getIndexes();
+  const portfolio = idx.map(i => kpiData[metric][year][i]);
+  const industry  = idx.map(i => kpiData[metric].industry[i]);
+
+  const rawMax = Math.max(...portfolio, ...industry);
+  const max = Math.ceil(rawMax / 12.5) * 12.5;
+
+  const W = 720, H = 320;
+  const p = { l:60, r:40, t:30, b:50 };
+
+  // GRID + Y AXIS
+  for(let i=0;i<=4;i++){
+    const y = p.t + (H-p.t-p.b)*(i/4);
+    const val = Math.round(max*(1-i/4));
+    svg.innerHTML += `
+      <line x1="${p.l}" y1="${y}" x2="${W-p.r}" y2="${y}" class="grid-line"/>
+      <text x="${p.l-10}" y="${y+4}" text-anchor="end" class="axis-label">${val} L</text>
+    `;
+  }
+
+  // LINE DRAWER
+  const drawLine = (vals, cls) => {
+    const pts = vals.map((v,i)=>{
+      const x = p.l + i*((W-p.l-p.r)/(vals.length-1));
+      const y = p.t + (H-p.t-p.b)*(1 - v/max);
+      return `${x},${y}`;
+    }).join(' ');
+
+    svg.innerHTML += `<polyline points="${pts}" class="${cls}"/>`;
+  };
+
+  drawLine(industry,'line-benchmark');
+  drawLine(portfolio,'line-main');
+
+  // X AXIS
+  idx.forEach((m,i)=>{
+    const x = p.l + i*((W-p.l-p.r)/(idx.length-1));
+    svg.innerHTML += `<text x="${x}" y="${H-18}" text-anchor="middle" class="axis-label">${months[m]}</text>`;
+  });
+
+  // CAGR
+  if(document.getElementById('chkCAGR')?.checked){
+    const cagr = calcCAGR(portfolio).toFixed(1);
+    svg.innerHTML += `
+      <text x="${W-p.r}" y="${p.t+10}" text-anchor="end" class="axis-label">
+        CAGR ${cagr}%
+      </text>
+    `;
+  }
+
+  // ===== YoY TABLE (INSIDE FUNCTION) =====
+  const yoyBody = document.getElementById('yoyBody');
+  yoyBody.innerHTML = '';
+
+  idx.slice(-4).forEach((m,i)=>{
+    const value = portfolio[portfolio.length - 4 + i];
+    const prev  = i > 0 ? portfolio[portfolio.length - 5 + i] : null;
+
+    let yoy = '—';
+    let cls = '';
+
+    if(prev){
+      const pct = ((value - prev) / prev) * 100;
+      yoy = pct.toFixed(1) + '%';
+      cls = pct >= 0 ? 'yoy-pos' : 'yoy-neg';
+    }
+
+    yoyBody.innerHTML += `
+      <tr>
+        <td>${months[m]}</td>
+        <td>${value} L</td>
+        <td class="${cls}">${yoy}</td>
+      </tr>
+    `;
+  });
+}
+
+
+// INIT
+renderKpiChart();
+
+// ===== KPI TAB INTERACTIONS =====
+
+// Metric tabs (Revenue / Users / ARR)
+metricTabs.querySelectorAll('.kpi-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    metricTabs.querySelectorAll('.kpi-btn')
+      .forEach(b => b.classList.remove('active'));
+
+    btn.classList.add('active');
+    metric = btn.dataset.metric;
+    renderKpiChart();
+  });
+});
+
+// Range tabs (All / Half / Quarter)
+rangeTabs.querySelectorAll('.kpi-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    rangeTabs.querySelectorAll('.kpi-btn')
+      .forEach(b => b.classList.remove('active'));
+
+    btn.classList.add('active');
+    range = btn.dataset.range;
+    renderKpiChart();
+  });
+});
+
+// Year select
+yearSelect.addEventListener('change', () => {
+  year = yearSelect.value;
+  renderKpiChart();
+});
+
+
+
+    // ========= NOTES (DUMMY ADD) =========
+    const addNoteBtn = document.getElementById('add-note-btn');
+    const noteInput = document.getElementById('note-input');
+    const notesList = document.getElementById('notes-list');
+
+    addNoteBtn.addEventListener('click', () => {
+      const text = noteInput.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      li.className = 'note-item';
+
+      const meta = document.createElement('div');
+      meta.className = 'note-meta';
+      meta.textContent = 'Just now · Added (UI only)';
+      li.appendChild(meta);
+
+      const body = document.createElement('div');
+      body.className = 'note-text';
+      body.textContent = text;
+      li.appendChild(body);
+
+      notesList.insertBefore(li, notesList.firstChild);
+      noteInput.value = '';
+      noteInput.focus();
+    });
+
+  </script>
+
+</body>
+</html>

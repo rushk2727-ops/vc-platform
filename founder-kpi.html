@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UIP — KPI Updates (Founder)</title>
+
+<style>
+:root{
+--navy-dark:#1A1B4B;
+--navy-accent:#5B2AFF;
+--lavender-soft:#EDEAFF;
+
+--gray-50:#f9fafb;
+--gray-100:#f3f4f6;
+--gray-200:#e5e7eb;
+--gray-300:#d1d5db;
+--gray-500:#6b7280;
+--gray-600:#4b5563;
+--gray-700:#374151;
+
+--shadow-soft:0 14px 30px rgba(0,0,0,.06);
+--shadow-card:0 22px 46px rgba(0,0,0,.08);
+
+--radius-card:22px;
+--radius-input:12px;
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui;
+background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#ffffff);
+display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:240px;height:100vh;background:#fff;
+border-right:1px solid var(--gray-200);
+padding:34px 20px;position:fixed;
+}
+.menu-link{
+display:block;padding:12px 18px;margin:6px 0;
+border-radius:999px;text-decoration:none;
+color:#374151;font-size:15px;
+transition:.25s ease;
+}
+.menu-link:hover{background:var(--lavender-soft);}
+.menu-link.active{
+background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+color:#fff;font-weight:600;
+box-shadow:
+inset 0 1px 0 rgba(255,255,255,.15),
+0 8px 18px rgba(26,27,75,.35);
+}
+
+/* MAIN */
+.main{
+margin-left:260px;
+padding:36px 60px 80px;
+width:100%;
+}
+
+/* ===== TOP BAR (SAME AS DASHBOARD) ===== */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:26px;
+}
+
+.search-box{
+width:320px;
+padding:12px 18px;
+border-radius:999px;
+border:1px solid var(--gray-200);
+background:#fff;
+font-size:14px;
+box-shadow:inset 0 2px 6px rgba(0,0,0,.05);
+}
+
+.search-box:focus{
+outline:none;
+border-color:var(--navy-accent);
+box-shadow:
+inset 0 2px 6px rgba(0,0,0,.05),
+0 0 0 4px rgba(91,42,255,.12);
+}
+
+.top-actions{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.icon-btn{
+width:38px;height:38px;
+border-radius:50%;
+background:#fff;
+border:1px solid var(--gray-200);
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.profile-avatar{
+width:40px;height:40px;
+border-radius:50%;
+background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+color:#fff;
+font-weight:700;
+font-size:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+letter-spacing:.04em;
+box-shadow:0 6px 16px rgba(26,27,75,.35);
+cursor:pointer;
+}
+
+/* PAGE */
+.page-title{font-size:26px;font-weight:700;margin-bottom:6px;color:#1f2937;}
+.breadcrumb{font-size:14px;color:var(--gray-500);margin-bottom:28px;}
+
+/* CARD */
+.card{
+background:#fff;border-radius:var(--radius-card);
+padding:26px 30px;
+border:1px solid var(--gray-200);
+box-shadow:var(--shadow-card);
+}
+
+.card-title{font-size:17px;font-weight:600;margin-bottom:6px;}
+.card-subtitle{font-size:13px;color:var(--gray-500);margin-bottom:22px;}
+
+/* FORM */
+.kpi-form{display:flex;flex-direction:column;gap:22px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:900px){.form-row{grid-template-columns:1fr;}}
+
+.field{display:flex;flex-direction:column;gap:6px;}
+.field-label{font-size:14px;font-weight:600;color:var(--gray-600);}
+.field-label span{font-size:11px;color:var(--gray-500);font-weight:400;margin-left:6px;}
+
+.input-shell{
+border-radius:var(--radius-input);
+border:1px solid var(--gray-200);
+padding:1px;
+}
+.input-shell:focus-within{
+border-color:var(--navy-accent);
+box-shadow:0 0 0 2px rgba(91,42,255,.18);
+background:#fafbff;
+}
+
+.input-field,.textarea-field,.file-field{
+width:100%;border:none;border-radius:10px;
+padding:10px 12px;font-size:14px;
+outline:none;font-family:inherit;
+}
+.textarea-field{min-height:90px;resize:vertical;}
+.input-field[readonly]{background:#f9fafb;}
+
+.section-label{
+font-size:12px;text-transform:uppercase;
+letter-spacing:.12em;color:var(--gray-500);
+}
+.section-divider{
+height:1px;border:none;margin:6px 0 10px;
+background:linear-gradient(to right,var(--gray-200),transparent);
+}
+
+/* BUTTONS */
+.form-footer{
+display:flex;justify-content:space-between;
+align-items:center;margin-top:8px;
+}
+.primary-btn{
+border-radius:999px;padding:10px 22px;
+border:none;cursor:pointer;
+background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+color:#fff;font-weight:600;font-size:14px;
+box-shadow:0 10px 22px rgba(26,27,75,.35);
+}
+.primary-btn:hover{
+transform:translateY(-1px);
+box-shadow:0 14px 28px rgba(26,27,75,.45);
+}
+
+.success-banner{
+display:none;
+padding:10px 14px;border-radius:999px;
+background:rgba(16,185,129,.12);
+color:#065f46;font-size:13px;
+border:1px solid rgba(16,185,129,.35);
+}
+.success-banner.show{display:inline-flex;gap:6px;}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+<a href="founder-dashboard.html" class="menu-link">Dashboard</a>
+<a href="founder-kpi.html" class="menu-link active">KPI Updates</a>
+<a href="founder-documents.html" class="menu-link">Documents</a>
+<a href="founder-communication.html" class="menu-link">Communication</a>
+<a href="founder-profile.html" class="menu-link">Profile</a>
+</aside>
+
+<main class="main">
+
+<!-- TOP BAR -->
+<div class="top-bar">
+<input class="search-box" placeholder="Search KPIs, submissions..." />
+<div class="top-actions">
+<div class="icon-btn">🔔</div>
+<div class="profile-avatar">AS</div>
+</div>
+</div>
+
+<h1 class="page-title">KPI Updates</h1>
+<div class="breadcrumb">Founder · Monthly KPI submission</div>
+
+<section class="card">
+<div class="card-title">Submit Monthly KPIs</div>
+<div class="card-subtitle">
+Share your latest numbers and documents. Runway is auto-calculated.
+</div>
+
+<form class="kpi-form" id="kpi-form">
+
+<div id="success-banner" class="success-banner">✅ KPI update submitted (prototype only)</div>
+
+<div class="section-label">Core Metrics</div>
+<hr class="section-divider"/>
+
+<div class="form-row">
+<div class="field">
+<label class="field-label">Revenue (₹)</label>
+<div class="input-shell"><input class="input-field" id="revenue" type="number"></div>
+</div>
+<div class="field">
+<label class="field-label">Burn Rate (₹)</label>
+<div class="input-shell"><input class="input-field" id="burn" type="number"></div>
+</div>
+</div>
+
+<div class="form-row">
+<div class="field">
+<label class="field-label">Cash in Bank (₹)</label>
+<div class="input-shell"><input class="input-field" id="cash" type="number"></div>
+</div>
+<div class="field">
+<label class="field-label">Runway <span>Auto</span></label>
+<div class="input-shell"><input class="input-field" id="runway" readonly></div>
+</div>
+</div>
+
+<div class="form-row">
+<div class="field">
+<label class="field-label">Growth % (MoM)</label>
+<div class="input-shell"><input class="input-field" type="number"></div>
+</div>
+<div class="field">
+<label class="field-label">Team Size</label>
+<div class="input-shell"><input class="input-field" type="number"></div>
+</div>
+</div>
+
+<div class="field">
+<label class="field-label">Comments / Highlights</label>
+<div class="input-shell"><textarea class="textarea-field"></textarea></div>
+</div>
+
+<div class="section-label">Supporting Documents</div>
+<hr class="section-divider"/>
+
+<div class="form-row">
+<div class="field">
+<label class="field-label">Pitch Deck (PDF)</label>
+<div class="input-shell"><input class="file-field" type="file"></div>
+</div>
+<div class="field">
+<label class="field-label">MIS Report (PDF)</label>
+<div class="input-shell"><input class="file-field" type="file"></div>
+</div>
+</div>
+
+<div class="form-footer">
+<div style="font-size:12px;color:var(--gray-500)">Static prototype</div>
+<button class="primary-btn" type="submit">Submit KPI Update</button>
+</div>
+
+</form>
+</section>
+
+</main>
+
+<script>
+const burn=document.getElementById('burn');
+const cash=document.getElementById('cash');
+const runway=document.getElementById('runway');
+const form=document.getElementById('kpi-form');
+const banner=document.getElementById('success-banner');
+
+function calc(){
+if(burn.value>0 && cash.value>0)
+runway.value=(cash.value/burn.value).toFixed(1)+' months';
+}
+burn.oninput=calc; cash.oninput=calc;
+form.onsubmit=e=>{e.preventDefault();banner.classList.add('show');};
+</script>
+
+</body>
+</html>

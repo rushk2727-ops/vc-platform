@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIP — KPI Review · NovaTech</title>
+
+  <style>
+    :root {
+  /* Artha Brand */
+  --navy-dark:#1A1B4B;
+  --navy-accent:#5B2AFF;
+  --lavender-soft:#EDEAFF;
+
+  /* Neutrals */
+  --gray-50:#f9fafb;
+  --gray-100:#f3f4f6;
+  --gray-200:#e5e7eb;
+  --gray-300:#d1d5db;
+  --gray-400:#9ca3af;
+  --gray-500:#6b7280;
+  --gray-600:#4b5563;
+  --gray-700:#374151;
+  --gray-800:#1f2937;
+  --gray-900:#111827;
+
+  /* Elevation */
+  --shadow-soft:0 14px 30px rgba(0,0,0,0.06);
+  --shadow-card:0 22px 46px rgba(0,0,0,0.08);
+
+  /* Radius */
+  --radius-card:22px;
+  --radius-kpi:18px;
+}
+
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      font-family:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      display:flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width:240px;
+      height:100vh;
+      background:#ffffff;
+      border-right:1px solid #eee;
+      padding:34px 20px;
+      position:fixed;
+      top:0;
+      left:0;
+    }
+    .menu-link{
+  display:block;
+  padding:12px 18px;
+  margin:6px 0;
+  border-radius:999px;
+  text-decoration:none;
+  color:var(--gray-700);
+  font-size:15px;
+  transition:0.25s ease;
+}
+
+.menu-link:hover{
+  background:var(--lavender-soft);
+}
+
+.menu-link.active{
+  background:linear-gradient(
+    135deg,
+    var(--navy-dark),
+    var(--navy-accent)
+  );
+  color:#ffffff;
+  font-weight:600;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    0 8px 18px rgba(26,27,75,0.35);
+}
+
+
+    /* MAIN */
+    .main {
+      margin-left:260px;
+      padding:50px 60px 80px;
+      width:100%;
+    }
+
+    .page-header-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:18px;
+      margin-bottom:8px;
+    }
+
+    .page-title {
+      font-size:26px;
+      font-weight:700;
+      margin:0 0 4px;
+      color:var(--gray-900);
+    }
+
+    .page-subtitle {
+      font-size:14px;
+      color:var(--gray-500);
+    }
+
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+
+.top-search{
+  width:320px;
+  padding:12px 18px;
+  border-radius:999px;
+  border:1px solid var(--gray-200);
+  background:#ffffff;
+  font-size:14px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.top-search:focus{
+  outline:none;
+  border-color:var(--navy-accent);
+  box-shadow:0 0 0 4px rgba(91,42,255,0.12);
+}
+
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.icon-btn{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#ffffff;
+  border:1px solid var(--gray-200);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.profile-avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:linear-gradient(
+    135deg,
+    var(--navy-dark),
+    var(--navy-accent)
+  );
+  color:#ffffff;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+
+    .breadcrumb {
+      font-size:13px;
+      color:var(--gray-500);
+      margin-bottom:24px;
+    }
+
+    .pill-back {
+      border-radius:999px;
+      border:1px solid var(--gray-200);
+      background:#fff;
+      padding:8px 14px;
+      font-size:13px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      color:var(--gray-700);
+      box-shadow:0 4px 10px rgba(15,23,42,0.05);
+      transition:.16s;
+    }
+    .pill-back:hover {
+      background:#f9fafb;
+      transform:translateY(-1px);
+      box-shadow:0 10px 20px rgba(15,23,42,0.08);
+    }
+
+    /* CARDS */
+    .card {
+      background:#ffffff;
+      border-radius:var(--radius-card);
+      padding:22px 26px 26px;
+      box-shadow:var(--shadow-card);
+      border:1px solid #f0f0f0;
+      margin-bottom:24px;
+    }
+
+    .card-title {
+      font-size:16px;
+      font-weight:600;
+      margin-bottom:14px;
+      color:var(--gray-800);
+    }
+
+    .card-subtitle {
+      font-size:13px;
+      color:var(--gray-500);
+      margin-bottom:16px;
+    }
+
+    /* TOP GRID */
+    .top-grid {
+      display:grid;
+      grid-template-columns:2.1fr 1.3fr;
+      gap:22px;
+      margin-bottom:24px;
+    }
+
+    .status-pill {
+      display:inline-flex;
+      align-items:center;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:600;
+      gap:6px;
+      border:1px solid #bbf7d0;
+      background:#ecfdf5;
+      color:#166534;
+    }
+
+    .status-pill.flagged {
+      border-color:#fecaca;
+      background:#fef2f2;
+      color:#b91c1c;
+    }
+
+    .status-pill.update {
+      border-color:#dbeafe;
+      background:#eff6ff;
+      color:#1d4ed8;
+    }
+
+    .status-label {
+      font-size:12px;
+      color:var(--gray-500);
+      margin-top:6px;
+    }
+
+    .meta-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px 22px;
+      font-size:13px;
+      margin-top:12px;
+    }
+
+    .meta-label {
+      color:var(--gray-500);
+    }
+    .meta-value {
+      color:var(--gray-800);
+      font-weight:500;
+    }
+
+    /* KPI CARDS */
+    .kpi-row {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+    }
+    .kpi-card {
+      border-radius:16px;
+      border:1px solid var(--gray-100);
+      box-shadow:0 14px 30px rgba(0,0,0,0.04);
+      padding:12px 14px 14px;
+      font-size:13px;
+    }
+    .kpi-label { color:var(--gray-500); margin-bottom:4px; }
+    .kpi-value { font-size:18px; font-weight:650; color:var(--gray-900); }
+    .kpi-sub { font-size:11px; color:var(--gray-500); margin-top:2px; }
+
+    /* KPI TABLE */
+    table {
+      width:100%;
+      border-spacing:0;
+      font-size:13px;
+    }
+    thead th {
+      padding:8px 10px;
+      text-align:left;
+      background:var(--gray-100);
+      border-bottom:1px solid var(--gray-200);
+      color:var(--gray-600);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+    tbody td {
+      padding:8px 10px;
+      border-bottom:1px solid var(--gray-100);
+      color:var(--gray-700);
+    }
+    tbody tr:nth-child(even) td {
+      background:var(--gray-50);
+    }
+
+    /* TEXT SECTIONS */
+    .section-text p {
+      margin:0 0 10px;
+      font-size:13px;
+      color:var(--gray-700);
+      line-height:1.5;
+    }
+    .section-text strong {
+      color:var(--gray-800);
+    }
+
+    /* ACTIONS */
+    .actions-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:12px;
+    }
+
+    .action-btn {
+      border-radius:999px;
+      padding:8px 16px;
+      font-size:13px;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.08);
+      transition:.16s;
+    }
+
+    .action-btn span.icon {
+      font-size:14px;
+    }
+
+    .action-approve{
+  background:linear-gradient(
+    135deg,
+    var(--navy-dark),
+    var(--navy-accent)
+  );
+  color:#ffffff;
+}
+
+.action-flag{
+  background:#fee2e2;
+  color:#b91c1c;
+  border:1px solid #fecaca;
+  box-shadow:0 8px 18px rgba(248,113,113,0.25);
+}
+
+.action-request{
+  background:#eff6ff;
+  color:#1d4ed8;
+  border:1px solid #bfdbfe;
+  box-shadow:0 8px 18px rgba(129,140,248,0.25);
+}
+
+.action-btn.active{
+  outline:2px solid rgba(91,42,255,0.55);
+  outline-offset:1px;
+}
+
+    .action-btn:hover {
+      transform:translateY(-1px);
+      box-shadow:0 12px 24px rgba(15,23,42,0.18);
+    }
+
+    .note-label {
+      font-size:13px;
+      color:var(--gray-700);
+      margin-bottom:6px;
+      font-weight:600;
+    }
+    .note-textarea {
+      width:100%;
+      border-radius:14px;
+      border:1px solid var(--gray-200);
+      padding:10px 12px;
+      font-size:13px;
+      resize:vertical;
+      min-height:70px;
+      outline:none;
+      font-family:inherit;
+    }
+    .note-textarea:focus{
+  border-color:var(--navy-accent);
+  box-shadow:0 0 0 2px rgba(91,42,255,0.25);
+  background:#ffffff;
+}
+
+    .note-actions {
+      margin-top:8px;
+      display:flex;
+      justify-content:flex-end;
+      gap:8px;
+      align-items:center;
+    }
+
+    .btn-save-note{
+  border-radius:12px;
+  padding:9px 16px;
+  font-size:13px;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(
+    135deg,
+    var(--navy-dark),
+    var(--navy-accent)
+  );
+  color:#ffffff;
+  box-shadow:0 6px 14px rgba(26,27,75,0.25);
+}
+
+    .note-hint {
+      font-size:11px;
+      color:var(--gray-500);
+      margin-top:4px;
+    }
+
+    .status-banner {
+      font-size:12px;
+      color:#166534;
+      background:#ecfdf3;
+      border:1px solid #bbf7d0;
+      border-radius:999px;
+      padding:6px 10px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      margin-top:8px;
+    }
+
+    @media (max-width:960px){
+      .top-grid{grid-template-columns:1fr;}
+    }
+    @media (max-width:720px){
+      .main{margin-left:0;padding:30px 20px 60px;}
+      .sidebar{display:none;}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="artha-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="artha-portfolio.html" class="menu-link">Portfolio</a>
+    <a href="artha-kpi-review.html" class="menu-link active">KPI Review</a>
+    <a href="artha-communication.html" class="menu-link">Communication</a>
+    <a href="artha-documents.html" class="menu-link">Documents</a>
+    <a href="create-artha-account.html" class="menu-link">Create Account</a>
+    <a href="artha-profile.html" class="menu-link">Profile</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+<!-- TOP BAR -->
+<div class="top-bar">
+  <input
+    type="text"
+    class="top-search"
+    placeholder="Search companies, KPI reviews…"
+  />
+
+  <div class="top-actions">
+    <button class="icon-btn" type="button">🔔</button>
+    <div class="profile-avatar">RM</div>
+  </div>
+</div>
+
+    <div class="page-header-row">
+      <div>
+        <h1 class="page-title">KPI Review — NovaTech</h1>
+        <div class="page-subtitle">Period: Oct 2025 · Artha internal review view</div>
+      </div>
+      <button type="button" class="pill-back" onclick="window.location.href='artha-kpi-review.html'">
+        ← Back to KPI list
+      </button>
+    </div>
+
+    <div class="breadcrumb">Artha Team / KPI Review / NovaTech · Oct 2025</div>
+
+    <section class="top-grid">
+      <!-- LEFT: COMPANY + META -->
+      <section class="card">
+        <div class="card-title">Submission Snapshot</div>
+        <div class="card-subtitle">
+          Founder-submitted KPI package for NovaTech · synced from founder dashboard.
+        </div>
+
+        <div>
+          <span id="status-pill" class="status-pill">
+            <span>●</span> <span id="status-text">Pending review</span>
+          </span>
+          <div class="status-label">Current internal status</div>
+        </div>
+
+        <div class="meta-grid" style="margin-top:14px;">
+          <div>
+            <div class="meta-label">Company</div>
+            <div class="meta-value">NovaTech</div>
+          </div>
+          <div>
+            <div class="meta-label">Fund</div>
+            <div class="meta-value">UIP Fund I</div>
+          </div>
+          <div>
+            <div class="meta-label">Submitted On</div>
+            <div class="meta-value">05 Oct 2025</div>
+          </div>
+          <div>
+            <div class="meta-label">Period</div>
+            <div class="meta-value">Oct 2025</div>
+          </div>
+          <div>
+            <div class="meta-label">Artha Owner</div>
+            <div class="meta-value">Ananya Rao</div>
+          </div>
+          <div>
+            <div class="meta-label">Founder</div>
+            <div class="meta-value">Amit Sharma</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: KPI CARDS -->
+      <section class="card">
+        <div class="card-title">Key Metrics (from submission)</div>
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="kpi-label">Monthly Revenue</div>
+            <div class="kpi-value">₹ 88L</div>
+            <div class="kpi-sub">+9.8% MoM vs Sep</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Burn</div>
+            <div class="kpi-value">₹ 54L</div>
+            <div class="kpi-sub">Includes 3 new hires</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Runway</div>
+            <div class="kpi-value">18.5 months</div>
+            <div class="kpi-sub">Cash ÷ burn (founder inputs)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Growth % (MoM)</div>
+            <div class="kpi-value">+9.8%</div>
+            <div class="kpi-sub">Revenue vs previous month</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Team Size</div>
+            <div class="kpi-value">42</div>
+            <div class="kpi-sub">Full-time employees</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Health (Artha)</div>
+            <div class="kpi-value">Green</div>
+            <div class="kpi-sub">Strong momentum, watch burn</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- KPI TABLE -->
+    <section class="card">
+      <div class="card-title">Month-on-Month Trend (snapshot)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Revenue (₹ L)</th>
+            <th>Net Burn (₹ L)</th>
+            <th>Growth % MoM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Aug 2025</td>
+            <td>80</td>
+            <td>47</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Sep 2025</td>
+            <td>84</td>
+            <td>50</td>
+            <td>+5.0%</td>
+          </tr>
+          <tr>
+            <td>Oct 2025</td>
+            <td>88</td>
+            <td>54</td>
+            <td>+4.8%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- NARRATIVE + FOUNDER COMMENTS -->
+    <section class="card section-text">
+      <div class="card-title">Narrative & Founder Comments</div>
+
+      <p>
+        <strong>Incremental burn is mainly driven by:</strong>
+        ramp-up of the outbound sales pod and three senior engineering hires for the
+        enterprise product line. Marketing experiments in two new channels contributed
+        ~15% of the incremental burn.
+      </p>
+
+      <p>
+        <strong>Priorities next 60–90 days:</strong>
+        deepen penetration in top 50 logistics customers, improve sales efficiency for
+        the mid-market segment, and ship the analytics module that is currently in beta
+        with design partners.
+      </p>
+
+      <p>
+        <strong>Founder’s comments:</strong>
+        “We’re seeing strong pull for our route optimisation engine in Tier-2 cities.
+        Churn remains low, but we want to stabilise CAC in the new channel before
+        scaling further.”
+      </p>
+    </section>
+
+    <!-- REVIEW ACTIONS -->
+    <section class="card">
+      <div class="card-title">Review Actions</div>
+      <div class="card-subtitle">
+        These actions only change the UI state in this prototype — nothing is persisted.
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="btn-approve" class="action-btn action-approve">
+          <span class="icon">✅</span> Approve
+        </button>
+        <button type="button" id="btn-flag" class="action-btn action-flag">
+          <span class="icon">⚠️</span> Flag
+        </button>
+        <button type="button" id="btn-request" class="action-btn action-request">
+          <span class="icon">✉️</span> Request Update
+        </button>
+      </div>
+
+      <div id="status-banner" class="status-banner" style="display:none;">
+        <span id="status-banner-text">Status updated (UI only).</span>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div class="note-label">Internal note (optional)</div>
+        <textarea id="note-input" class="note-textarea" placeholder="Internal context from the review — not visible to founders or LPs."></textarea>
+        <div class="note-actions">
+          <button type="button" id="btn-save-note" class="btn-save-note">
+            <span>💾</span> Save Note (UI only)
+          </button>
+        </div>
+        <div id="note-hint" class="note-hint">
+          Notes are local to this screen in the prototype and won’t be saved anywhere.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const statusPill = document.getElementById('status-pill');
+    const statusText = document.getElementById('status-text');
+    const statusBanner = document.getElementById('status-banner');
+    const statusBannerText = document.getElementById('status-banner-text');
+
+    const btnApprove = document.getElementById('btn-approve');
+    const btnFlag = document.getElementById('btn-flag');
+    const btnRequest = document.getElementById('btn-request');
+
+    function clearButtonActive() {
+      [btnApprove, btnFlag, btnRequest].forEach(btn => btn.classList.remove('active'));
+    }
+
+    function setStatus(mode) {
+      statusPill.classList.remove('flagged','update');
+
+      if (mode === 'approved') {
+        statusText.textContent = 'Approved';
+        statusBannerText.textContent = 'Marked as Approved (UI only).';
+        statusBanner.style.display = 'inline-flex';
+      } else if (mode === 'flagged') {
+        statusPill.classList.add('flagged');
+        statusText.textContent = 'Flagged';
+        statusBannerText.textContent = 'Marked as Flagged for deeper review (UI only).';
+        statusBanner.style.display = 'inline-flex';
+      } else if (mode === 'update') {
+        statusPill.classList.add('update');
+        statusText.textContent = 'Update requested';
+        statusBannerText.textContent = 'Update requested from founder (UI only).';
+        statusBanner.style.display = 'inline-flex';
+      }
+    }
+
+    btnApprove.addEventListener('click', () => {
+      clearButtonActive();
+      btnApprove.classList.add('active');
+      setStatus('approved');
+    });
+
+    btnFlag.addEventListener('click', () => {
+      clearButtonActive();
+      btnFlag.classList.add('active');
+      setStatus('flagged');
+    });
+
+    btnRequest.addEventListener('click', () => {
+      clearButtonActive();
+      btnRequest.classList.add('active');
+      setStatus('update');
+    });
+
+    const noteInput = document.getElementById('note-input');
+    const noteHint = document.getElementById('note-hint');
+    const btnSaveNote = document.getElementById('btn-save-note');
+
+    btnSaveNote.addEventListener('click', () => {
+      const text = noteInput.value.trim();
+      if (!text) {
+        noteHint.textContent = 'Please enter a note before saving (still UI only).';
+        return;
+      }
+      noteHint.textContent = 'Note captured in this view (dummy only, not persisted).';
+      noteInput.value = '';
+    });
+  </script>
+</body>
+</html>

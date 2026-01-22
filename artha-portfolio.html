@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UIP — Artha Team Portfolio</title>
+
+  <style>
+    :root {
+      --navy-dark: #1A1B4B;
+      --navy-accent: #5B2AFF;
+      --lavender-soft: #EDEAFF;
+
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+
+      --radius-card: 22px;
+      --shadow-card: 0 22px 46px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid var(--gray-200);
+      padding: 34px 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+
+    .menu-link {
+      display: block;
+      padding: 12px 18px;
+      margin: 6px 0;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--gray-700);
+      font-size: 15px;
+      transition: 0.25s ease;
+    }
+
+    .menu-link:hover {
+      background: var(--lavender-soft);
+    }
+
+    .menu-link.active {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-accent));
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        0 8px 18px rgba(26,27,75,0.35);
+    }
+
+    /* MAIN */
+    .main {
+      margin-left: 260px;
+      padding: 36px 60px 80px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      width: 320px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gray-200);
+      background: #ffffff;
+      font-size: 14px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+      transition: 0.25s ease;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--navy-accent);
+      box-shadow:
+        inset 0 2px 6px rgba(0,0,0,0.05),
+        0 0 0 4px rgba(91,42,255,0.12);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .icon-btn:hover {
+      background: rgba(91,42,255,0.08);
+      border-color: var(--navy-accent);
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-accent));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 16px rgba(26,27,75,0.35);
+      cursor: pointer;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 26px;
+    }
+
+    /* CARD */
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 28px 32px 34px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #f0f0f0;
+      margin-bottom: 32px;
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--gray-700);
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--gray-600);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    td {
+      padding: 12px 0;
+      border-bottom: 1px solid #f5f5f5;
+      color: #333;
+    }
+
+    .company-link {
+      color: var(--navy-accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .company-link:hover {
+      text-decoration: underline;
+    }
+
+    .pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .pill.green {
+      background: rgba(16,185,129,0.12);
+      color: #047857;
+    }
+
+    .pill.yellow {
+      background: rgba(245,158,11,0.14);
+      color: #92400e;
+    }
+
+    .pill.red {
+      background: rgba(248,113,113,0.14);
+      color: #b91c1c;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="artha-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="artha-portfolio.html" class="menu-link active">Portfolio</a>
+    <a href="artha-kpi-review.html" class="menu-link">KPI Review</a>
+    <a href="artha-communication.html" class="menu-link">Communication</a>
+    <a href="artha-documents.html" class="menu-link">Documents</a>
+    <a href="artha-create-account.html" class="menu-link">Create Account</a>
+    <a href="artha-profile.html" class="menu-link">Profile</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <input class="search-box" placeholder="Search companies, funds..." />
+      <div class="top-actions">
+        <div class="icon-btn">🔔</div>
+        <div class="profile-avatar">AT</div>
+      </div>
+    </div>
+
+    <h1 class="page-title">Portfolio</h1>
+    <div class="breadcrumb">Artha Team · Full Company List</div>
+
+    <section class="card">
+      <div class="card-title">Active Portfolio Companies</div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Fund</th>
+            <th>Invested (₹)</th>
+            <th>Current Value (₹)</th>
+            <th>Ownership %</th>
+            <th>Last KPI</th>
+            <th>Health</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td><a href="artha-portfolio-detail-novatech.html" class="company-link">NovaTech</a></td>
+            <td>Fund II</td>
+            <td>1,50,00,000</td>
+            <td>3,20,00,000</td>
+            <td>12.4%</td>
+            <td>Apr 2024</td>
+            <td><span class="pill green">Healthy</span></td>
+          </tr>
+
+          <tr>
+            <td><a href="artha-portfolio-detail-silverline.html" class="company-link">Silverline</a></td>
+            <td>Fund I</td>
+            <td>90,00,000</td>
+            <td>1,10,00,000</td>
+            <td>8.2%</td>
+            <td>Mar 2024</td>
+            <td><span class="pill yellow">Moderate</span></td>
+          </tr>
+
+          <tr>
+            <td><a href="artha-portfolio-detail-growthlab.html" class="company-link">GrowthLab</a></td>
+            <td>Fund III</td>
+            <td>2,10,00,000</td>
+            <td>1,80,00,000</td>
+            <td>10.1%</td>
+            <td>Mar 2024</td>
+            <td><span class="pill red">Concern</span></td>
+          </tr>
+
+          <tr>
+            <td><a href="artha-portfolio-detail-deltacorp.html" class="company-link">DeltaCorp</a></td>
+            <td>Fund II</td>
+            <td>1,20,00,000</td>
+            <td>1,95,00,000</td>
+            <td>9.9%</td>
+            <td>Apr 2024</td>
+            <td><span class="pill green">Healthy</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </section>
+  </main>
+</body>
+</html>

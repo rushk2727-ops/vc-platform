@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UIP — Create Account (Level-2 IAM)</title>
+  <style>
+    :root{
+      --gold1:#fde68a; --gold2:#facc15;
+      --bg: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      --card-radius:22px; --shadow:0 22px 46px rgba(0,0,0,0.06);
+      --muted:#6b7280; --accent:#5b3a00;
+      --input-h:44px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);display:flex;color:#111827;
+    }
+    /* sidebar */
+    .sidebar{width:240px;height:100vh;background:#fff;border-right:1px solid #eee;padding:34px 20px;position:fixed;top:0;left:0}
+    .menu-link{display:block;padding:10px 16px;margin:6px 0;border-radius:999px;text-decoration:none;color:#444;font-size:15px;transition:.15s}
+    .menu-link.active{background: linear-gradient(135deg, #1A1B4B, #5B2AFF); color: #ffffff; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 8px 18px   
+     rgba(26,27,75,0.35); }
+    .menu-link:hover:not(.active) {background:#f5f5f5;padding-left:22px;}
+    .menu-link.active:hover {padding-left: 22px;}
+
+
+
+    /* main */
+    .main{margin-left:260px;padding:40px 56px 80px;width:100%}
+    h1{font-size:28px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .card{background:#fff;border-radius:var(--card-radius);padding:22px;border:1px solid #f0f0f0;box-shadow:var(--shadow);margin-bottom:28px}
+    .top-row{display:flex;gap:18px;align-items:center;justify-content:space-between}
+    /* role tabs */
+    .tabs{display:flex;gap:10px;margin-bottom:14px}
+    .tab{ padding:8px 16px; border-radius:999px; border:1px solid #e5e7eb; background:#ffffff; cursor:pointer; font-size:13px; font-weight:500; color:#374151; transition:all 0.18s ease; }
+    .tab:hover{ background:rgba(91,42,255,0.06); border-color:#5B2AFF; }
+    .tab[aria-pressed="true"]{ background:linear-gradient(135deg,#1A1B4B,#5B2AFF); color:#ffffff; font-weight:600; border-color:transparent; box-shadow: inset 0 1px 0     
+     rgba(255,255,255,0.15), 0 8px 18px rgba(26,27,75,0.35); }    
+/* form grid */
+    .form-grid{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+    .form-col{min-width:0}
+    .field{margin-bottom:14px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+    input[type="text"],input[type="email"],select,textarea{
+      width:100%;height:var(--input-h);padding:10px 14px;border-radius:12px;border:1px solid #e8eef5;background:#fff;
+      outline:none;font-size:14px;color:#111827;
+      box-shadow:0 2px 8px rgba(15,23,42,0.03) inset;
+    }
+    textarea{min-height:90px;height:auto;padding:10px 12px;resize:vertical}
+    .two{display:flex;gap:12px}
+    .small{height:40px}
+    /* permissions */
+    .permissions{background:#f9fafb;border:1px solid #eef2ff;padding:14px;border-radius:12px;margin-bottom:12px}
+    .permission-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .permission-row label{display:flex;align-items:center;gap:8px;color:#374151;font-weight:600}
+    .checkbox{width:16px;height:16px}
+    /* actions */
+    .actions{display:flex;gap:12px;align-items:center;margin-top:8px}
+    .btn{border-radius:12px;padding:10px 18px;border:none;cursor:pointer;font-weight:700}
+    .btn-primary { background: linear-gradient(135deg, #1A1B4B, #5B2AFF); color: #ffffff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 10px 22px rgba(26,27,75,0.35); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 4px 30px rgba(26,27,75,0.45); }
+    .btn-ghost{background:#fff;border:1px solid #e6e7eb;padding:9px 14px}
+    .btn-ghost.previewBtn{background:linear-gradient(135deg,#1A1B4B,#5B2AFF);color:#fff;border:none;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 14px  
+     rgba(26,27,75,.35)}
+    .btn-ghost.previewBtn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px rgba(26,27,75,.45)}
+    .btn-ghost.deleteBtn{background:#fff;color:#374151;border:1px solid #e5e7eb;font-weight:500}
+.btn-ghost.deleteBtn:hover{background:#f9fafb;border-color:#9ca3af}
+
+    /* accounts audit */
+    .audit-card{margin-top:18px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    thead th{background:#f3f4f6;padding:12px;text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;border-bottom:1px solid #eef2f5}
+    tbody td{padding:12px;border-bottom:1px solid #f8fafc;color:#111827}
+    .muted-note{color:var(--muted);font-size:13px}
+    /* small summary box */
+    .sidebox{background:#fff;padding:14px;border-radius:12px;border:1px solid #f0f0f0;box-shadow:0 8px 24px rgba(0,0,0,0.03); margin-top:10px;}
+    .right-column{display:flex;flex-direction:column;gap:12px}
+    /* small fix: ensure quick info in top-row doesn't touch tabs */
+    .top-row > div:last-child .sidebox{ margin-top:12px; } /* <- fix you requested */
+    /* notification toast */
+    .toast{position:fixed;right:30px;bottom:30px;background:#111827;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.18);display:none}
+    .toast.show{display:block}
+
+/* TOP BAR — Admin Consistent */
+/* ===============================
+   ARTHA TOP BAR (ADMIN)
+   =============================== */
+
+.artha-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.artha-search {
+  width: 320px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gray-200);
+  background: #ffffff;
+  font-size: 14px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+  transition: 0.25s ease;
+}
+
+.artha-search-wrap {
+  flex: 0 0 auto;     /* 🔒 prevents flex expansion */
+  width: 360px;       /* canonical width */
+  max-width: 100%;
+}
+
+.artha-search::placeholder {
+  color: #9ca3af;
+}
+
+.artha-search:focus {
+  outline: none;
+  border-color: #5B2AFF;
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.05),
+    0 0 0 4px rgba(91,42,255,0.14);
+}
+
+.artha-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.artha-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.artha-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1A1B4B, #5B2AFF);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+    /* responsive */
+    @media (max-width:1100px){
+      .form-grid{grid-template-columns:1fr;gap:12px}
+      .main{padding:24px}
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <a class="menu-link" href="artha-dashboard.html">Dashboard</a>
+    <a class="menu-link" href="artha-portfolio.html">Portfolio</a>
+    <a class="menu-link" href="artha-kpi-review.html">KPI Review</a>
+    <a class="menu-link" href="artha-communication.html">Communication</a>
+    <a class="menu-link" href="artha-documents.html">Documents</a>
+    <a class="menu-link active" href="create-artha-account.html">Create Account</a>
+    <a class="menu-link" href="artha-profile.html">Profile</a>
+  </aside>
+
+  <main class="main">
+<!-- TOP BAR -->
+<div class="artha-top-bar">
+  <div class="artha-search-wrap">
+    <input
+      type="text"
+      class="artha-search"
+      placeholder="Search accounts, users..."
+    />
+  </div>
+
+  <div class="artha-top-actions">
+    <button class="artha-icon-btn">🔔</button>
+    <div class="artha-avatar">AT</div>
+  </div>
+</div>
+
+
+    <div class="top-row" style="margin-bottom:10px">
+      <div>
+        <h1>Create New Account</h1>
+        <p class="lead">Single screen to create Investor / Founder / Artha Team accounts. Records are stored locally (demo).</p>
+      </div>
+      <div style="width:320px; margin-top:10px;">
+        <div class="sidebox" aria-hidden="false">
+          <div style="font-weight:700;margin-bottom:6px">Quick info</div>
+          <div class="muted-note">Roles: Investor, Founder, Artha Team<br>Permissions: Grant create/delete/edit rights to internal users. SSO & MFA handled centrally in real product.</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="card">
+      <!-- role tabs -->
+      <div class="tabs" role="tablist" aria-label="Account roles">
+        <button class="tab" id="tab-investor" role="tab" aria-pressed="false">Investor</button>
+        <button class="tab" id="tab-founder" role="tab" aria-pressed="false">Founder</button>
+        <button class="tab" id="tab-artha" role="tab" aria-pressed="true">Artha Team</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-col">
+          <div class="field">
+            <label for="fullname">Full name</label>
+            <input id="fullname" type="text" placeholder="Enter full name" />
+          </div>
+
+          <div class="field two">
+            <div style="flex:1">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="name@example.com" />
+            </div>
+            <div style="width:220px">
+              <label for="phone">Phone</label>
+              <input id="phone" type="text" placeholder="+91 XXXXXX XXXXX" />
+            </div>
+          </div>
+
+          <div class="field two">
+            <div style="flex:1">
+              <label for="role">Role / Title</label>
+              <input id="role" type="text" placeholder="e.g. VP — Investments" />
+            </div>
+            <div style="width:320px">
+              <label for="team">Team</label>
+              <input id="team" type="text" placeholder="e.g. Investment — Portfolio" />
+            </div>
+          </div>
+
+          <!-- ARTHA permissions (only visible for Artha tab) -->
+          <div id="permissionsSection" class="permissions" aria-hidden="false">
+            <div style="font-weight:700;margin-bottom:8px">Admin Permissions</div>
+            <div class="permission-row">
+              <label><input id="perm-create" class="checkbox" type="checkbox" /> Can create accounts</label>
+              <label><input id="perm-delete" class="checkbox" type="checkbox" /> Can delete accounts</label>
+              <label><input id="perm-edit" class="checkbox" type="checkbox" /> Can edit profiles</label>
+            </div>
+            <div style="margin-top:10px" class="muted-note">Permissions are stored in the account record (UI-only for prototype).</div>
+          </div>
+
+          <div style="margin-top:8px">
+            <label style="display:flex;align-items:center;gap:8px"><input id="sendCred" type="checkbox" /> Send credentials to user by email <span style="color:var(--muted);font-weight:500;margin-left:8px">(simulated)</span></label>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input id="requireActivation" type="checkbox" /> Require activation via email <span style="color:var(--muted);font-weight:500;margin-left:8px">(simulated)</span></label>
+          </div>
+
+          <div class="actions">
+            <button id="createBtn" class="btn btn-primary">Create Account</button>
+            <button id="resetBtn" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+
+        <div class="right-column" style="width:420px">
+          <div class="sidebox">
+            <div style="font-weight:700;margin-bottom:8px">Create options</div>
+            <div class="muted-note">Password will be auto-generated for demo. Use the Accounts Audit table below to preview / resend credentials or change status.</div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button id="loadDemo" class="btn btn-primary" style="flex:1">Load demo</button>
+              <button id="clearAll" class="btn btn-ghost" style="flex:1">Clear all (dev)</button>
+            </div>
+          </div>
+
+          <div class="sidebox" style="margin-top:12px">
+            <div style="font-weight:700;margin-bottom:8px">Notes</div>
+            <div class="muted-note">This is an illustrative Level-2 IAM prototype. Access control is UI-only; in a real product permissions are enforced server-side and via SSO/IDP.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accounts audit -->
+    <section class="card audit-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div>
+          <div style="font-weight:700">Accounts Audit</div>
+          <div class="muted-note">Created accounts, actor & timestamps (persisted in browser)</div>
+        </div>
+        <div>
+          <button id="clearDevTop" class="btn btn-ghost">Clear all (dev)</button>
+        </div>
+      </div>
+
+      <table id="auditTable" aria-live="polite">
+        <thead>
+          <tr><th>Account</th><th>Role</th><th>Created By</th><th>When</th><th>Perms / Type</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="7" style="text-align:center;color:var(--muted)">No accounts created yet (stored locally)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Account created (demo)</div>
+
+<script>
+  // elements
+  const tabInvestor = document.getElementById('tab-investor');
+  const tabFounder  = document.getElementById('tab-founder');
+  const tabArtha    = document.getElementById('tab-artha');
+  const permissions = document.getElementById('permissionsSection');
+  const auditTableBody = document.querySelector('#auditTable tbody');
+  const auditCountEl = document.getElementById('auditCount');
+  const toast = document.getElementById('toast');
+
+  // Storage key
+  const STORAGE_KEY = 'uia_demo_accounts_v2_final';
+
+  // Demo data pre-seeded (Investor 3, Founder 3, Artha 5)
+  const DEMO_DATA = [
+    // Investors (3)
+    {fullname:'Suresh Kulkarni', email:'suresh@investor.example', phone:'+91 98700 11122', role:'Limited Partner', team:'Investor', roleTag:'Investor', perms:[], password:'Inv#Demo1', when:Date.now()-20000000, createdBy:'VP (demo)', status:'active'},
+    {fullname:'Neha Bhat', email:'neha@investor.example', phone:'+91 98800 22233', role:'Angel', team:'Investor', roleTag:'Investor', perms:[], password:'Inv#Demo2', when:Date.now()-15000000, createdBy:'VP (demo)', status:'active'},
+    {fullname:'Karan Mehra', email:'karan@investor.example', phone:'+91 98900 33344', role:'Family Office', team:'Investor', roleTag:'Investor', perms:[], password:'Inv#Demo3', when:Date.now()-12000000, createdBy:'VP (demo)', status:'active'},
+
+    // Founders (3)
+    {fullname:'Amit Sharma', email:'amit@novatech.example', phone:'+91 98765 43210', role:'Founder — NovaTech', team:'NovaTech', roleTag:'Founder', perms:[], password:'Fnd#Demo1', when:Date.now()-10000000, createdBy:'VP (demo)', status:'active'},
+    {fullname:'Priya Rao', email:'priya@growthlab.example', phone:'+91 97654 32109', role:'Founder — GrowthLab', team:'GrowthLab', roleTag:'Founder', perms:[], password:'Fnd#Demo2', when:Date.now()-9000000, createdBy:'VP (demo)', status:'active'},
+    {fullname:'Vikram Singh', email:'vikram@deltacorp.example', phone:'+91 96543 21098', role:'Founder — DeltaCorp', team:'DeltaCorp', roleTag:'Founder', perms:[], password:'Fnd#Demo3', when:Date.now()-8000000, createdBy:'VP (demo)', status:'active'},
+
+    // Artha Team (5)
+    {fullname:'Ananya Rao', email:'ananya@artha.team', phone:'+91 91234 56789', role:'VP — Investments', team:'Portfolio', roleTag:'Artha Team', perms:['create','edit'], password:'Artha#1', when:Date.now()-7000000, createdBy:'System', status:'active'},
+    {fullname:'Rahul Mehta', email:'rahul@artha.team', phone:'+91 92345 67890', role:'Principal', team:'Portfolio', roleTag:'Artha Team', perms:['edit'], password:'Artha#2', when:Date.now()-6000000, createdBy:'System', status:'active'},
+    {fullname:'Divya Patel', email:'divya@artha.team', phone:'+91 93456 78901', role:'Associate', team:'Operations', roleTag:'Artha Team', perms:[], password:'Artha#3', when:Date.now()-5000000, createdBy:'System', status:'active'},
+    {fullname:'Rohit Sen', email:'rohit@artha.team', phone:'+91 94567 89012', role:'VP — Investments', team:'Portfolio', roleTag:'Artha Team', perms:['create','edit'], password:'Artha#4', when:Date.now()-4000000, createdBy:'System', status:'active'},
+    {fullname:'Sana Iqbal', email:'sana@artha.team', phone:'+91 95678 90123', role:'Ops Manager', team:'Operations', roleTag:'Artha Team', perms:['edit'], password:'Artha#5', when:Date.now()-3000000, createdBy:'System', status:'active'}
+  ];
+
+  // --------------------------------------------------------------------------------
+  // Utilities: localStorage persistence, render and helpers
+  // --------------------------------------------------------------------------------
+  function loadAccountsRaw(){
+    const raw = localStorage.getItem(STORAGE_KEY);
+    try { return raw ? JSON.parse(raw) : null; } catch { return null; }
+  }
+
+  function loadAccounts(){
+    const arr = loadAccountsRaw();
+    if(!arr){
+      // If none present, seed demo data
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_DATA.slice()));
+      return DEMO_DATA.slice();
+    }
+    return arr;
+  }
+
+  function saveAccounts(arr){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    renderAudit(); // re-render (will respect current tab filter)
+  }
+
+  function renderAudit(){
+    const accounts = loadAccounts();
+    const selectedRole = document.querySelector('.tab[aria-pressed="true"]').textContent.trim();
+    const filtered = accounts.filter(a => a.roleTag === selectedRole);
+
+    auditTableBody.innerHTML = '';
+
+    if(filtered.length === 0){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td colspan="7" style="text-align:center;color:var(--muted)">No ${selectedRole} accounts (stored locally)</td>`;
+      auditTableBody.appendChild(tr);
+      return;
+    }
+
+    filtered.forEach((acct, idx)=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(acct.fullname)}</strong><div style="color:var(--muted);font-size:12px">${escapeHtml(acct.email)}</div></td>
+        <td>${escapeHtml(acct.roleTag)}</td>
+        <td>${escapeHtml(acct.createdBy||'Local Demo')}</td>
+        <td>${new Date(acct.when).toLocaleString()}</td>
+        <td>${acct.perms && acct.perms.length ? escapeHtml(acct.perms.join(', ')) : '<span style="color:var(--muted)">—</span>'}</td>
+        <td>${escapeHtml(acct.status || 'active')}</td>
+        <td>
+          <button data-email="${encodeURIComponent(acct.email)}" class="btn-ghost previewBtn" style="padding:6px 8px">Preview</button>
+          <button data-email="${encodeURIComponent(acct.email)}" class="btn-ghost deleteBtn" style="padding:6px 8px">Delete</button>
+        </td>
+      `;
+      auditTableBody.appendChild(tr);
+    });
+
+    // attach actions
+    auditTableBody.querySelectorAll('.previewBtn').forEach(btn => {
+      btn.addEventListener('click', (e)=>{
+        const email = decodeURIComponent(btn.getAttribute('data-email'));
+        const arr = loadAccounts();
+        const a = arr.find(x => x.email === email);
+        if(!a) { alert('Record not found'); return; }
+        alert(`Credentials preview (simulated)\n\nName: ${a.fullname}\nEmail: ${a.email}\nPassword: ${a.password}\nRole: ${a.roleTag}`);
+      });
+    });
+
+    auditTableBody.querySelectorAll('.deleteBtn').forEach(btn => {
+      btn.addEventListener('click', (e)=>{
+        const email = decodeURIComponent(btn.getAttribute('data-email'));
+        if(!confirm('Delete this demo account from local storage?')) return;
+        let arr = loadAccounts();
+        arr = arr.filter(x => x.email !== email);
+        saveAccounts(arr);
+        showToast('Deleted account (demo)');
+      });
+    });
+  }
+
+  function escapeHtml(s){
+    if(!s) return '';
+    return String(s).replace(/[&<>"']/g, (m)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;', "'":'&#39;' })[m]);
+  }
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(()=> toast.classList.remove('show'),2500);
+  }
+
+  function generatePassword(){
+    const s = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+    let p='';
+    for(let i=0;i<10;i++) p += s[Math.floor(Math.random()*s.length)];
+    return p + '#1';
+  }
+
+  // --------------------------------------------------------------------------------
+  // Tab logic: show/hide permissions and filter audit by role
+  // --------------------------------------------------------------------------------
+  function setActiveTab(tab){
+    [tabInvestor, tabFounder, tabArtha].forEach(t => t.setAttribute('aria-pressed','false'));
+    tab.setAttribute('aria-pressed','true');
+    // show permissions only for Artha Team
+    if(tab === tabArtha){
+      permissions.style.display = 'block';
+      permissions.setAttribute('aria-hidden','false');
+    } else {
+      permissions.style.display = 'none';
+      permissions.setAttribute('aria-hidden','true');
+      // clear checkboxes so investor/founder can't keep them
+      document.getElementById('perm-create').checked = false;
+      document.getElementById('perm-delete').checked = false;
+      document.getElementById('perm-edit').checked = false;
+    }
+    // render audit table filtered by role
+    renderAudit();
+  }
+
+  [tabInvestor, tabFounder, tabArtha].forEach(t => {
+    t.addEventListener('click', ()=> setActiveTab(t));
+    t.addEventListener('keyup', (e) => { if(e.key === 'Enter' || e.key === ' ') setActiveTab(t); });
+  });
+
+  // --------------------------------------------------------------------------------
+  // Create account flow (stores UI-only demo record)
+  // --------------------------------------------------------------------------------
+  document.getElementById('createBtn').addEventListener('click', () => {
+    const fullname = document.getElementById('fullname').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const phone = document.getElementById('phone').value.trim();
+    const role = document.getElementById('role').value.trim();
+    const team = document.getElementById('team').value.trim();
+    const roleTag = document.querySelector('.tab[aria-pressed="true"]').textContent.trim();
+
+    if(!fullname || !email){ alert('Please provide at minimum name and email.'); return; }
+
+    // collect perms only if Artha
+    const perms = [];
+    if(document.getElementById('tab-artha').getAttribute('aria-pressed') === 'true'){
+      if(document.getElementById('perm-create').checked) perms.push('create');
+      if(document.getElementById('perm-delete').checked) perms.push('delete');
+      if(document.getElementById('perm-edit').checked) perms.push('edit');
+    }
+
+    // auto password (demo)
+    const password = generatePassword();
+
+    // account object
+    const account = {
+      fullname, email, phone, role, team, roleTag,
+      perms, password, when: Date.now(), createdBy: 'VP (demo)', status: 'active'
+    };
+
+    const arr = loadAccounts();
+    arr.unshift(account); // newest first
+    saveAccounts(arr);
+
+    // toast + optional "send" simulation
+    showToast('Account created (demo). Preview available in Accounts Audit.');
+    if(document.getElementById('sendCred').checked){
+      setTimeout(()=> showToast('Simulated email sent to ' + email), 600);
+    }
+
+    // reset small fields but keep role selection
+    document.getElementById('fullname').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('role').value = '';
+    document.getElementById('team').value = '';
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', ()=> {
+    ['fullname','email','phone','role','team'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('perm-create').checked = false;
+    document.getElementById('perm-delete').checked = false;
+    document.getElementById('perm-edit').checked = false;
+    document.getElementById('sendCred').checked = false;
+    document.getElementById('requireActivation').checked = false;
+  });
+
+  // Demo load and clear
+  document.getElementById('loadDemo').addEventListener('click', ()=>{
+    // force seed demo data (replaces stored)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_DATA.slice()));
+    showToast('Demo records loaded');
+    renderAudit();
+  });
+
+  document.getElementById('clearAll').addEventListener('click', ()=> {
+    if(confirm('Clear all demo accounts from localStorage?')){
+      localStorage.removeItem(STORAGE_KEY);
+      renderAudit();
+      showToast('Cleared demo accounts');
+    }
+  });
+  document.getElementById('clearDevTop').addEventListener('click', ()=> {
+    if(confirm('Clear all demo accounts from localStorage?')){
+      localStorage.removeItem(STORAGE_KEY);
+      renderAudit();
+      showToast('Cleared demo accounts');
+    }
+  });
+
+  // --------------------------------------------------------------------------------
+  // Init: seed demo if none, default to Artha tab and render
+  // --------------------------------------------------------------------------------
+  (function init(){
+    if(!loadAccountsRaw()){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_DATA.slice()));
+    }
+    setActiveTab(tabArtha); // default
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UIP — Artha Portfolio Detail · GrowthLab</title>
+
+<style>
+/* ================= ROOT ================= */
+:root{
+  --navy-dark:#1A1B4B;
+  --navy-accent:#5B2AFF;
+  --lavender-soft:#EDEAFF;
+
+  --gray-50:#f9fafb;
+  --gray-100:#f3f4f6;
+  --gray-200:#e5e7eb;
+  --gray-300:#d1d5db;
+  --gray-400:#9ca3af;
+  --gray-500:#6b7280;
+  --gray-600:#4b5563;
+  --gray-700:#374151;
+  --gray-800:#1f2937;
+  --gray-900:#111827;
+
+  --shadow-soft:0 14px 30px rgba(0,0,0,0.06);
+  --shadow-card:0 22px 46px rgba(0,0,0,0.08);
+
+  --radius-card:22px;
+  --radius-kpi:18px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#ffffff);
+  display:flex;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  width:240px;
+  height:100vh;
+  background:#fff;
+  border-right:1px solid var(--gray-200);
+  padding:34px 20px;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1000;        /* ✅ THIS FIXES CLICK ISSUE */
+}
+.menu-link{
+  display:block;
+  padding:12px 18px;
+  margin:6px 0;
+  border-radius:999px;
+  text-decoration:none;
+  color:#374151;
+  font-size:15px;
+}
+.menu-link:hover{background:var(--lavender-soft)}
+.menu-link.active{
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+  color:#fff;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 18px rgba(26,27,75,.35);
+}
+
+/* ================= MAIN ================= */
+.main{margin-left:260px;padding:50px 60px 80px;width:100%}
+
+/* TOP BAR */
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top-search{
+  width:320px;padding:12px 18px;border-radius:999px;
+  border:1px solid var(--gray-200);font-size:14px;
+}
+.top-actions{display:flex;gap:14px}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--gray-200);background:#fff;
+}
+.profile-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+  color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+
+/* ================= HEADER ================= */
+.page-header-row{display:flex;justify-content:space-between;margin-bottom:12px}
+.page-title{font-size:26px;font-weight:700;margin:0}
+.page-subtitle{font-size:14px;color:var(--gray-500)}
+.breadcrumb{font-size:13px;color:var(--gray-500);margin-bottom:24px}
+
+/* ================= CARDS ================= */
+.card{
+  background:#fff;border-radius:var(--radius-card);
+  padding:22px 26px 26px;border:1px solid #f0f0f0;
+  box-shadow:var(--shadow-card);margin-bottom:26px;
+}
+.card-title{font-size:16px;font-weight:600;margin-bottom:14px}
+.card-subtitle{font-size:13px;color:var(--gray-500);margin-bottom:16px}
+
+/* ================= SNAPSHOT ================= */
+.top-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:26px}
+.snapshot-header-row{display:flex;justify-content:space-between}
+.company-name{font-size:20px;font-weight:650}
+.company-meta{font-size:13px;color:var(--gray-500)}
+.status-pill{
+  padding:4px 12px;border-radius:999px;
+  background:#f0fdf4;color:#166534;
+  border:1px solid #bbf7d0;font-weight:600;
+}
+.snapshot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;font-size:13px}
+.snap-label{color:var(--gray-500)}
+.snap-value{font-weight:500}
+
+/* ================= KPI SUMMARY ================= */
+.kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.kpi-card{
+  border-radius:var(--radius-kpi);
+  padding:12px 14px;border:1px solid #eef2ff;
+  box-shadow:0 8px 22px rgba(26,27,75,.06);
+}
+.kpi-label{font-size:13px;color:var(--gray-500)}
+.kpi-value{font-size:17px;font-weight:700;color:var(--navy-dark)}
+.kpi-subtext{font-size:11px;color:var(--gray-500)}
+
+/* ================= TABS ================= */
+.tabs-row{display:flex;gap:8px;margin-bottom:16px}
+.tab-pill{
+  padding:7px 14px;border-radius:999px;border:1px solid var(--gray-200);
+  background:#f9fafb;font-size:13px;cursor:pointer;
+}
+.tab-pill.active{
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy-accent));
+  color:#fff;border:none;
+}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* ================= KPI CHART ================= */
+.kpi-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.kpi-controls{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.kpi-group{
+  display:flex;
+  background:#f3f4f6;
+  border-radius:999px;
+  padding:4px;
+}
+
+.kpi-btn{
+  padding:6px 14px;
+  border:none;
+  background:none;
+  font-weight:600;
+  font-size:13px;
+  cursor:pointer;
+  color:#374151;
+  border-radius:999px;
+}
+
+.kpi-btn.active{
+  background:#ffffff;
+  color:#5B2AFF;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+
+.year-select{
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid var(--gray-200);
+  font-weight:600;
+  font-size:13px;
+  background:#ffffff;
+}
+
+.legend{
+  display:flex;
+  gap:18px;
+  margin:10px 0 6px;
+}
+
+.legend-text{
+  font-size:13px;
+  color:var(--gray-700);
+}
+
+.kpi-wrap{
+  position:relative;
+  border:1px solid var(--gray-200);
+  border-radius:18px;
+  padding:18px;
+  background:#ffffff;
+}
+svg{width:100%;height:320px}
+.axis-label{font-size:11px;fill:#6b7280}
+.grid-line{stroke:#e5e7eb;stroke-dasharray:3 4}
+.line-main{stroke:#5B2AFF;stroke-width:3;fill:none}
+.line-benchmark{stroke:#9ca3af;stroke-width:2;stroke-dasharray:6 4;fill:none}
+.cagr-badge{
+  position:absolute;
+  top:14px;
+  right:16px;
+  background:#0f172a;
+  color:#fff;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+
+.yoy-table{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+}
+
+.yoy-table table{
+  width:60%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+
+.yoy-table th{
+  text-align:left;
+  color:var(--gray-500);
+  font-weight:600;
+  padding-bottom:8px;
+}
+
+.yoy-table td{
+  padding:8px 0;
+  border-bottom:1px dashed var(--gray-200);
+}
+
+.yoy-pos{color:#16a34a;font-weight:600}
+.yoy-neg{color:#dc2626;font-weight:600}
+
+.legend{
+  display:flex;
+  gap:18px;
+  margin:10px 0 6px;
+}
+
+.legend label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--gray-700);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:960px){.top-layout{grid-template-columns:1fr}}
+@media(max-width:720px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:30px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <a class="menu-link" href="artha-dashboard.html">Dashboard</a>
+  <a class="menu-link active" href="artha-portfolio.html">Portfolio</a>
+  <a class="menu-link" href="artha-kpi-review.html">KPI Review</a>
+  <a class="menu-link" href="artha-communication.html">Communication</a>
+  <a class="menu-link" href="artha-documents.html">Documents</a>
+  <a href="create-artha-account.html" class="menu-link">Create Account</a>
+  <a class="menu-link" href="artha-profile.html">Profile</a>
+</aside>
+
+
+<main class="main">
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <input class="top-search" placeholder="Search companies, documents…">
+  <div class="top-actions">
+    <button class="icon-btn">🔔</button>
+    <div class="profile-avatar">RM</div>
+  </div>
+</div>
+
+<div class="page-header-row">
+  <div>
+    <h1 class="page-title">GrowthLab — Portfolio Detail</h1>
+    <div class="page-subtitle">Artha Team view · Product Analytics SaaS</div>
+  </div>
+</div>
+
+<div class="breadcrumb">Artha Team / Portfolio / GrowthLab</div>
+
+<!-- SNAPSHOT -->
+<section class="top-layout">
+  <section class="card">
+  <div class="card-title">Company Snapshot</div>
+
+  <div class="snapshot-header-row">
+    <div>
+      <div class="company-name">GrowthLab</div>
+      <div class="company-meta">
+        Fund: UIP Fund I · Sector: Product Analytics SaaS · Stage: Series B
+      </div>
+    </div>
+    <span class="status-pill">Stable</span>
+  </div>
+
+  <div class="snapshot-grid">
+    <div>
+      <div class="snap-label">Invested Amount</div>
+      <div class="snap-value">₹ 5.0 Cr</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Current Value</div>
+      <div class="snap-value">₹ 11.8 Cr</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Ownership</div>
+      <div class="snap-value">12%</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Fund</div>
+      <div class="snap-value">UIP Fund I</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Last KPI Month</div>
+      <div class="snap-value">Oct 2025</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Artha Owner</div>
+      <div class="snap-value">Rahul Mehta</div>
+    </div>
+  </div>
+</section>
+
+
+  <section class="card">
+  <div class="card-title">Latest KPI Summary (Oct 2025)</div>
+  <div class="card-subtitle">
+    Based on last founder KPI submission reviewed by Artha.
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Monthly Revenue</div>
+      <div class="kpi-value">₹ 1.05 Cr</div>
+      <div class="kpi-subtext">+9.8% MoM vs Sep</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Net Burn</div>
+      <div class="kpi-value">₹ 62 L</div>
+      <div class="kpi-subtext">Runway ~ 15.4 months</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Active Customers</div>
+      <div class="kpi-value">210+</div>
+      <div class="kpi-subtext">Mid-market & enterprise teams</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Health Score</div>
+      <div class="kpi-value">7.9 / 10</div>
+      <div class="kpi-subtext">Traffic light: Green</div>
+    </div>
+  </div>
+</section>
+</section>
+
+<!-- TABS -->
+<section class="card">
+  <div class="tabs-row">
+    <button class="tab-pill active" data-tab="overview">Overview</button>
+    <button class="tab-pill" data-tab="kpis">KPIs</button>
+    <button class="tab-pill" data-tab="capital">Capital Calls</button>
+    <button class="tab-pill" data-tab="documents">Documents</button>
+    <button class="tab-pill" data-tab="notes">Notes</button>
+  </div>
+
+  <div class="tab-content active" id="overview">
+  <div class="card-subtitle">
+    High-level Artha summary for GrowthLab — for quick reference during IC and partner check-ins.
+  </div>
+
+  <div class="snapshot-grid" style="margin-top:12px;">
+    <div>
+      <div class="snap-label">Primary Thesis</div>
+      <div class="snap-value">
+        Product analytics platform focused on experimentation, funnels,
+        and conversion intelligence for growth-stage teams.
+      </div>
+    </div>
+
+    <div>
+      <div class="snap-label">Lead Partner</div>
+      <div class="snap-value">Rahul Mehta</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Initial Check Size</div>
+      <div class="snap-value">₹ 3.0 Cr</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Follow-on Deployed</div>
+      <div class="snap-value">₹ 2.0 Cr</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Most Recent Round</div>
+      <div class="snap-value">Series B · 2024</div>
+    </div>
+
+    <div>
+      <div class="snap-label">Co-investors</div>
+      <div class="snap-value">Accel, Nexus Venture Partners</div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="tab-content" id="tab-kpis">
+
+
+  <div class="kpi-header">
+    <strong>Key Metrics Over Time</strong>
+
+    <div class="kpi-controls">
+      <div class="kpi-group" id="metricTabs">
+        <button class="kpi-btn active" data-metric="revenue">Revenue</button>
+        <button class="kpi-btn" data-metric="users">Users</button>
+        <button class="kpi-btn" data-metric="arr">ARR</button>
+      </div>
+
+      <div class="kpi-group" id="rangeTabs">
+        <button class="kpi-btn active" data-range="all">All</button>
+        <button class="kpi-btn" data-range="half">Half-Yearly</button>
+        <button class="kpi-btn" data-range="quarter">Quarterly</button>
+      </div>
+
+      <select class="year-select" id="yearSelect">
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="legend">
+  <label>
+    <input type="checkbox" id="chkPortfolio" checked>
+    Portfolio
+  </label>
+
+  <label>
+    <input type="checkbox" id="chkIndustry" checked>
+    Industry
+  </label>
+
+  <label>
+    <input type="checkbox" id="chkCAGR" checked>
+    CAGR
+  </label>
+</div>
+
+
+  <div class="kpi-wrap">
+    <div class="cagr-badge" id="cagrBadge"></div>
+    <svg id="chart" viewBox="0 0 720 320" preserveAspectRatio="none"></svg>
+  </div>
+
+  <div class="yoy-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Value</th>
+          <th>YoY</th>
+        </tr>
+      </thead>
+      <tbody id="yoyBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+
+  <div class="tab-content" id="capital">
+    <div class="card-subtitle">Capital calls history for GrowthLab</div>
+  </div>
+
+  <div class="tab-content" id="documents">
+    <div class="card-subtitle">Internal documents (UI only)</div>
+  </div>
+
+  <div class="tab-content" id="notes">
+    <div class="card-subtitle">Internal notes (UI only)</div>
+  </div>
+
+</section>
+
+</main>
+
+<script>
+const pills=document.querySelectorAll('.tab-pill');
+const tabs = {
+  overview: document.getElementById('overview'),
+  kpis: document.getElementById('tab-kpis'),
+  capital: document.getElementById('capital'),
+  documents: document.getElementById('documents'),
+  notes: document.getElementById('notes')
+};
+
+
+pills.forEach(p=>{
+  p.onclick=()=>{
+    pills.forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+
+    Object.keys(tabs).forEach(k=>{
+      tabs[k].classList.toggle('active',k===p.dataset.tab);
+    });
+
+    // ✅ FORCE layout before rendering
+    if (p.dataset.tab === 'kpis') {
+      setTimeout(() => {
+        renderKpiChart();
+      }, 0);
+    }
+  };
+});
+</script>
+
+
+<script>
+/* ================= KPI DATA ================= */
+
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const kpiData = {
+  revenue: {
+    2025: [1.0,1.2,1.6,2.1,2.6,3.1,3.6,4.1,4.7,5.3,5.9,6.4],
+    industry: [0.9,1.1,1.4,1.8,2.2,2.6,3.0,3.4,3.8,4.2,4.6,5.0]
+  },
+  users: {
+    2025: [80,95,120,145,170,195,220,245,270,295,320,345],
+    industry: [70,85,105,125,145,165,185,205,225,245,265,285]
+  },
+  arr: {
+    2025: [0.6,0.8,1.0,1.3,1.7,2.1,2.5,2.9,3.3,3.7,4.1,4.5],
+    industry: [0.5,0.7,0.9,1.1,1.4,1.7,2.0,2.3,2.6,2.9,3.2,3.5]
+  }
+};
+
+let metric = 'revenue';
+let range = 'all';
+let year = '2025';
+
+/* ================= GRAPH ENGINE ================= */
+
+function getIndexes(){
+  if(range === 'quarter') return [0,3,6,9];
+  if(range === 'half') return [0,6];
+  return months.map((_,i)=>i);
+}
+
+function calcCAGR(values){
+  return (((values.at(-1) / values[0]) ** 1) - 1) * 100;
+}
+
+function renderKpiChart(){
+  const svg = document.getElementById('chart');
+  if(!svg) return;
+
+  svg.innerHTML = '';
+
+  const idx = getIndexes();
+  const portfolio = idx.map(i => kpiData[metric][year][i]);
+  const industry  = idx.map(i => kpiData[metric].industry[i]);
+
+  const max = Math.max(...portfolio, ...industry);
+  const W = 720, H = 320, p = {l:60,r:40,t:30,b:50};
+
+  for(let i=0;i<=4;i++){
+    const y = p.t + (H-p.t-p.b)*(i/5);
+    svg.innerHTML += `<line x1="${p.l}" y1="${y}" x2="${W-p.r}" y2="${y}" class="grid-line"/>`;
+    svg.innerHTML += `<text x="20" y="${y+4}" class="axis-label">${Math.round(max*(1-i/5))}</text>`;
+  }
+
+  const drawLine = (vals, cls) => {
+    const points = vals.map((v,i)=> {
+      const x = p.l + i*((W-p.l-p.r)/(vals.length-1));
+      const y = p.t + (H-p.t-p.b)*(1 - v/max);
+      return `${x},${y}`;
+    }).join(' ');
+    svg.innerHTML += `<polyline class="${cls}" points="${points}"/>`;
+  };
+
+  if(document.getElementById('chkIndustry')?.checked) drawLine(industry,'line-benchmark');
+  if(document.getElementById('chkPortfolio')?.checked) drawLine(portfolio,'line-main');
+
+  idx.forEach((m,i)=>{
+    const x = p.l + i*((W-p.l-p.r)/(idx.length-1));
+    svg.innerHTML += `<text x="${x-10}" y="${H-p.b+18}" class="axis-label">${months[m]}</text>`;
+  });
+
+  const badge = document.getElementById('cagrBadge');
+if (badge && document.getElementById('chkCAGR').checked) {
+  badge.textContent = `CAGR ${calcCAGR(portfolio).toFixed(1)}%`;
+  badge.style.display = 'block';
+} else if (badge) {
+  badge.style.display = 'none';
+}
+
+/* ===== YoY TABLE RENDER ===== */
+const tbody = document.getElementById('yoyBody');
+tbody.innerHTML = '';
+
+const baseData = kpiData[metric][year];
+const recentMonths = idx.slice(-4);
+
+recentMonths.forEach((m, i) => {
+  const value = baseData[m];
+  const prev = baseData[m - 1];
+
+  let yoy = '—';
+  let cls = '';
+
+  if (prev !== undefined && prev !== 0) {
+    const pct = ((value - prev) / prev) * 100;
+    yoy = pct.toFixed(1) + '%';
+    cls = pct >= 0 ? 'yoy-pos' : 'yoy-neg';
+  }
+
+  tbody.innerHTML += `
+    <tr>
+      <td>${months[m]}</td>
+      <td>${value}</td>
+      <td class="${cls}">${yoy}</td>
+    </tr>
+  `;
+});
+
+}
+
+/* ================= CONTROLS ================= */
+
+document.querySelectorAll('#metricTabs .kpi-btn').forEach(b=>{
+  b.onclick = ()=>{
+    metric = b.dataset.metric;
+    document.querySelectorAll('#metricTabs .kpi-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderKpiChart();
+  };
+});
+
+document.querySelectorAll('#rangeTabs .kpi-btn').forEach(b=>{
+  b.onclick = ()=>{
+    range = b.dataset.range;
+    document.querySelectorAll('#rangeTabs .kpi-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderKpiChart();
+  };
+});
+
+document.getElementById('yearSelect')?.addEventListener('change', e=>{
+  year = e.target.value;
+  renderKpiChart();
+});
+
+document.querySelectorAll('.legend input').forEach(i=>{
+  i.onchange = renderKpiChart;
+});
+
+</script>
+
+
+
+</body>
+</html>

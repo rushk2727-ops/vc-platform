@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>VC Company — Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+/* -------------------------------------------------------
+LOGIN PAGE — PHASE 1.1 THEME UPGRADE (NO LAYOUT CHANGES)
+------------------------------------------------------- */
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1A1B4B, #A79BFF 45%, #F1EEFF);
+}
+
+.page {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.company-name {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgba(241, 238, 255, 0.9);
+  margin-bottom: 6px;
+}
+
+.uip-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #F1EEFF;
+}
+
+.uip-subtitle {
+  text-align: center;
+  color: rgba(241, 238, 255, 0.85);
+  margin-top: 8px;
+  margin-bottom: 40px;
+}
+
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px 28px 34px;
+  box-shadow: 0 22px 46px rgba(26, 27, 75, 0.18);
+  border: 1px solid #e6e6f0;
+}
+
+.tab-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.tab-button.active {
+  background: linear-gradient(to bottom, #5B2AFF, #1A1B4B);
+  border-color: #5B2AFF;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 10px 20px rgba(91, 42, 255, 0.35);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-label {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.input-shell {
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 12px 14px;
+}
+
+.input-field {
+  width: 100%;
+  border: none;
+  background: none;
+  font-size: 15px;
+  outline: none;
+}
+
+.input-error {
+  border: 1px solid #ef4444 !important;
+}
+
+.input-success {
+  border: 1px solid #22c55e !important;
+}
+
+.helper-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.link {
+  color: #555;
+  text-decoration: none;
+}
+
+.primary-btn {
+  padding: 12px 0;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(to right, #5B2AFF, #1A1B4B);
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(91, 42, 255, 0.35);
+  transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(91, 42, 255, 0.45);
+}
+
+.error-text {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: -6px;
+  margin-bottom: 6px;
+  display: none;
+}
+
+.card-footer {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.support-link {
+  color: #666;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="uip-header">
+  <div class="company-name">VC Company</div>
+
+  <h1 class="uip-title">
+    Unified Investment Platform
+  </h1>
+
+  <div class="uip-subtitle">
+    Investor · Founder · VC Team
+  </div>
+</header>
+
+
+<section class="card">
+
+  <div class="tab-row">
+    <button class="tab-button active" data-role="Investor">Investor</button>
+    <button class="tab-button" data-role="Founder">Founder</button>
+    <button class="tab-button" data-role="Artha Team">VC Team</button>
+  </div>
+
+  <form class="form" id="login-form" data-active-role="Investor">
+
+    <div class="field">
+      <label class="field-label">Email Address</label>
+      <div class="input-shell" id="email-shell">
+        <input id="email" type="email" class="input-field" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Password</label>
+      <div class="input-shell" id="pass-shell">
+        <input id="password" type="password" class="input-field" />
+      </div>
+    </div>
+
+    <div class="error-text" id="error-msg">Incorrect email or password</div>
+
+    <div class="helper-row">
+      <a href="#" class="link">Forgot Password</a>
+    </div>
+
+    <button type="button" class="primary-btn" id="login-btn">Login</button>
+
+    <div class="card-footer">
+      <a href="#" class="support-link">Need Help?</a>
+    </div>
+
+  </form>
+</section>
+</main>
+
+<script>
+/* TAB SWITCHING */
+const tabs = document.querySelectorAll(".tab-button");
+const loginForm = document.getElementById("login-form");
+
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    tabs.forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    loginForm.dataset.activeRole = tab.dataset.role;
+  });
+});
+
+/* LOGIN LOGIC */
+const loginBtn = document.getElementById("login-btn");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+
+const emailShell = document.getElementById("email-shell");
+const passShell = document.getElementById("pass-shell");
+const errorMsg = document.getElementById("error-msg");
+
+function attemptLogin() {
+  const enteredEmail = email.value.trim();
+  const enteredPass = password.value.trim();
+
+  const validEmail = "test@uip.com";
+  const validPass = "UIP@123";
+
+  if (enteredEmail !== validEmail || enteredPass !== validPass) {
+    emailShell.classList.add("input-error");
+    passShell.classList.add("input-error");
+    errorMsg.style.display = "block";
+    return;
+  }
+
+  emailShell.classList.remove("input-error");
+  passShell.classList.remove("input-error");
+  errorMsg.style.display = "none";
+
+  emailShell.classList.add("input-success");
+  passShell.classList.add("input-success");
+
+  setTimeout(() => {
+    emailShell.classList.remove("input-success");
+    passShell.classList.remove("input-success");
+
+    const role = loginForm.dataset.activeRole;
+
+    if (role === "Investor") {
+      window.location.href = "dashboard.html";
+    } else if (role === "Founder") {
+      window.location.href = "founder-dashboard.html";
+    } else {
+      window.location.href = "artha-dashboard.html";
+    }
+  }, 200);
+}
+
+loginBtn.addEventListener("click", attemptLogin);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    attemptLogin();
+  }
+});
+</script>
+</body>
+</html>
